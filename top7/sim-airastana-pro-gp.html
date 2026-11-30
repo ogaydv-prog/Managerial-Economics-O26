@@ -254,7 +254,7 @@
                 <div class="custom-card p-5 rounded-2xl space-y-3">
                     <h4 class="font-bold text-xs sm:text-sm text-amber-400 uppercase">Уровень 2. Внешняя олигополия (Рынки, Хабы, Транзит)</h4>
                     <div class="space-y-2.5 card-desc">
-                        <p><strong class="text-white">• Внутренние маршруты (City-Pairs):</strong> Олигополия с доминирующей группой против SCAT и Qazaq Air. Высокие барьеры входа связаны с дефицитом слотов в аэропорту Алматы и капиталоёмкостью флота.</p>
+                        <p><strong class="text-white">• Внутренние маршруты (City-Pairs):</strong> Олигополия с доминиющей группой против SCAT и Qazaq Air. Высокие барьеры входа связаны с дефицитом слотов в аэропорту Алматы и капиталоёмкостью флота.</p>
                         <p><strong class="text-white">• Международные направления (~36% доли без РФ):</strong> Конкуренция сопоставима с моделью Бертрана/Курно против зарубежных сетевых и ближневосточных хабовых перевозчиков (Turkish Airlines, Flydubai, Air Arabia, европейские и азиатские компании).</p>
                         <p><strong class="text-white">• Хабы и транзит:</strong> Переброска мощностей на международные линии в 2026 г. усиливает роль Алматы и Астаны как транзитных узлов между Азией и Европой.</p>
                     </div>
@@ -502,8 +502,8 @@
         <div id="content-kase2026" class="tab-content space-y-6 hidden">
             <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
-                    <h3 class="text-sm sm:text-base font-bold text-white">Визуальное Сопоставление и Динамика 2026 (9M YoY: по 30.09.2026)</h3>
-                    <p class="card-desc">Официальные результаты Air Astana Group за 9M 2026 (ir.airastana.com). Валютный пересчёт по курсу <strong class="text-white">458.13 ₸/$</strong> (и 0.95 EUR/USD).</p>
+                    <h3 class="text-sm sm:text-base font-bold text-white">Визуальное Сопоставление и Динамика 2025–2026 (с Разделением Календарных Лет)</h3>
+                    <p class="card-desc">Официальные результаты Air Astana Group (ir.airastana.com). Красная пунктирная вертикаль в графиках 4, 7–9 обозначает <strong class="text-rose-400">конец 2025 г. / обнуление накопительного итога (YTD)</strong> в 2026 г. Курс пересчёта: <strong class="text-white">458.13 ₸/$</strong>.</p>
                 </div>
                 <div class="flex items-center bg-slate-950 border border-slate-800 p-1 rounded-xl shrink-0">
                     <button onclick="setCurrency('usd')" id="btn-usd" class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-blue-600 text-white">$ USD</button>
@@ -536,7 +536,7 @@
                 </div>
             </div>
 
-            <!-- 9 Diverse & Unscaled Chart Cards (3x3 Grid) -->
+            <!-- 9 Diverse Chart Cards (3x3 Grid with Year-Break Boundary) -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                 
                 <!-- Chart 1: Nested Doughnut -->
@@ -572,11 +572,11 @@
                     </div>
                 </div>
 
-                <!-- Chart 4: Combined Overview Trajectory -->
+                <!-- Chart 4: Segmented Trajectory (2025 YTD | Year Break | 2026 YTD) -->
                 <div class="custom-card p-4 rounded-2xl flex flex-col justify-between space-y-2">
                     <div>
-                        <h4 class="font-bold text-xs text-blue-400">4. Сводная Траектория Air Astana: 9M 25 → Q1 26 → 9M 26</h4>
-                        <p class="source-note" id="chart4-subtitle">Общий масштаб (детализация по каждому показателю — в графиках 7–9 ниже)</p>
+                        <h4 class="font-bold text-xs text-blue-400">4. Сводная Динамика по Годам: 2025 vs 2026 (с разрывом)</h4>
+                        <p class="source-note" id="chart4-subtitle">9M 25 → FY 25 (12M) | <span class="text-rose-400 font-semibold">Новый год</span> | Q1 26 → 9M 26</p>
                     </div>
                     <div class="relative w-full h-48">
                         <canvas id="aira2026LineChart"></canvas>
@@ -605,33 +605,33 @@
                     </div>
                 </div>
 
-                <!-- Chart 7: Standalone Revenue Trajectory (Zoomed Scale) -->
+                <!-- Chart 7: Standalone Revenue Bar Chart with Year Separator -->
                 <div class="custom-card p-4 rounded-2xl flex flex-col justify-between space-y-2 border-t-2 border-t-[#3B6EE6]">
                     <div>
-                        <h4 class="font-bold text-xs text-blue-400">7. Выручка и прочие доходы Air Astana (отдельный масштаб)</h4>
-                        <p class="source-note">9M 2025: $1 096.7M → Q1 2026: $331.0M → 9M 2026: $1 293.0M (<span class="text-emerald-400 font-semibold">+17.9% г/г</span>)</p>
+                        <h4 class="font-bold text-xs text-blue-400">7. Выручка Air Astana (нарастающий итог по годам)</h4>
+                        <p class="source-note">2025: $1 096.7M → $1 453.9M | 2026: $331.0M → <span class="text-emerald-400 font-semibold">$1 293.0M (+17.9%)</span></p>
                     </div>
                     <div class="relative w-full h-48">
                         <canvas id="airaRevOnlyChart"></canvas>
                     </div>
                 </div>
 
-                <!-- Chart 8: Standalone EBITDAR Trajectory (Zoomed Scale) -->
+                <!-- Chart 8: Standalone EBITDAR Combo (Bar $ + Line Margin %) with Year Separator -->
                 <div class="custom-card p-4 rounded-2xl flex flex-col justify-between space-y-2 border-t-2 border-t-emerald-500">
                     <div>
-                        <h4 class="font-bold text-xs text-emerald-400">8. EBITDAR Air Astana (отдельный масштаб, до аренды ВС)</h4>
-                        <p class="source-note">9M 2025: $262.2M (23.9%) → Q1 2026: $48.2M → 9M 2026: $247.3M (<span class="text-amber-300 font-semibold">−5.7% г/г | 19.1%</span>)</p>
+                        <h4 class="font-bold text-xs text-emerald-400">8. EBITDAR ($ млн) и Маржа EBITDAR (%) по Годам</h4>
+                        <p class="source-note">2025: $262.2M (23.9%) → $321.2M (22.1%) | 2026: $48.2M → <span class="text-amber-300 font-semibold">$247.3M (19.1%)</span></p>
                     </div>
                     <div class="relative w-full h-48">
                         <canvas id="airaEbitdarOnlyChart"></canvas>
                     </div>
                 </div>
 
-                <!-- Chart 9: Standalone PAT Trajectory (Zoomed Scale with Zero Line) -->
+                <!-- Chart 9: Standalone PAT Diverging Bar Chart with Year Separator -->
                 <div class="custom-card p-4 rounded-2xl flex flex-col justify-between space-y-2 border-t-2 border-t-rose-500">
                     <div>
-                        <h4 class="font-bold text-xs text-rose-400">9. Чистая Прибыль после Налогов — PAT (отдельный масштаб)</h4>
-                        <p class="source-note">9M 2025: +$31.2M → Q1 2026: −$21.1M → 9M 2026: <span class="text-rose-400 font-semibold">−$2.7M</span> (выход из сезонного минуса)</p>
+                        <h4 class="font-bold text-xs text-rose-400">9. Чистая Прибыль / Убыток PAT (от нулевой оси)</h4>
+                        <p class="source-note">2025: +$31.2M → +$13.6M (итог года) | 2026: −$21.1M → <span class="text-rose-400 font-semibold">−$2.7M</span></p>
                     </div>
                     <div class="relative w-full h-48">
                         <canvas id="airaPatOnlyChart"></canvas>
@@ -639,7 +639,7 @@
                 </div>
 
             </div>
-            <p class="source-note">Справка (ir.airastana.com, период по 30.09.2026): EBITDAR (Earnings Before Interest, Taxes, Depreciation, Amortisation and Rent) за 9M 2026 составил $247.3 млн (−5.7% г/г, маржа 19.1% против 23.9% в 9M 2025), выручка и прочие доходы — $1 293.0 млн (+17.9% г/г), чистый убыток после налогообложения (PAT) — −$2.7 млн против +$31.2 млн годом ранее. Пересчёт по курсу 458.13 ₸/$: выручка 592.4 млрд ₸, EBITDAR 113.3 млрд ₸, чистый убыток 1.24 млрд ₸.</p>
+            <p class="source-note">Справка (ir.airastana.com, период по 30.09.2026): В 2025 г. выручка за 9M составила $1 096.7 млн, за полный год FY 2025 — $1 453.9 млн (+$357.2 млн в Q4); EBITDAR — $262.2 млн за 9M и $321.2 млн за FY 2025; PAT — +$31.2 млн за 9M и +$13.6 млн за FY 2025. За 9M 2026 выручка достигла $1 293.0 млн (+17.9% г/г), EBITDAR — $247.3 млн (−5.7% г/г, маржа 19.1%), PAT — −$2.7 млн.</p>
         </div>
 
         <!-- TAB 4: ANNUAL GROUP UNIT ECONOMICS SIMULATOR -->
@@ -892,6 +892,35 @@
         const KZT_RATE_NOV28 = 458.13;
         const EUR_RATE_NOV28 = 0.95;
 
+        // Плагин вертикальной красной линии раздела календарных лет (между индексом 1: FY 2025 и индексом 2: Q1 2026)
+        const yearBreakPlugin = {
+            id: 'yearBreakLine',
+            afterDatasetsDraw(chart) {
+                const { ctx, chartArea: { top, bottom }, scales: { x } } = chart;
+                if (!x || x.ticks.length < 4) return;
+                const xPos = (x.getPixelForTick(1) + x.getPixelForTick(2)) / 2;
+
+                ctx.save();
+                ctx.beginPath();
+                ctx.setLineDash([5, 4]);
+                ctx.lineWidth = 2;
+                ctx.strokeStyle = '#F43F5E';
+                ctx.moveTo(xPos, top);
+                ctx.lineTo(xPos, bottom);
+                ctx.stroke();
+
+                // Плашка-подпись "2025 | 2026" сверху линии
+                ctx.setLineDash([]);
+                ctx.fillStyle = 'rgba(244, 63, 94, 0.18)';
+                ctx.fillRect(xPos - 34, top + 2, 68, 15);
+                ctx.font = '700 9px Inter, sans-serif';
+                ctx.fillStyle = '#FDA4AF';
+                ctx.textAlign = 'center';
+                ctx.fillText('2025 │ 2026', xPos, top + 12.5);
+                ctx.restore();
+            }
+        };
+
         const airaPeriods = {
             fy25: {
                 lblRev: 'Выручка (FY 2025)',
@@ -1035,31 +1064,32 @@
             }
 
             const mult = curr === 'kzt' ? (KZT_RATE_NOV28 / 1000) : (curr === 'eur' ? EUR_RATE_NOV28 : 1);
-            const revSeries = [+(1096.7 * mult).toFixed(2), +(331.0 * mult).toFixed(2), +(1293.0 * mult).toFixed(2)];
-            const ebitdarSeries = [+(262.2 * mult).toFixed(2), +(48.2 * mult).toFixed(2), +(247.3 * mult).toFixed(2)];
-            const patSeries = [+(31.2 * mult).toFixed(2), +(-21.1 * mult).toFixed(2), +(-2.7 * mult).toFixed(2)];
+            // 4 точки: 9M 25, FY 25 (12M), Q1 26, 9M 26
+            const rev4 = [+(1096.7 * mult).toFixed(2), +(1453.9 * mult).toFixed(2), +(331.0 * mult).toFixed(2), +(1293.0 * mult).toFixed(2)];
+            const ebitdar4 = [+(262.2 * mult).toFixed(2), +(321.2 * mult).toFixed(2), +(48.2 * mult).toFixed(2), +(247.3 * mult).toFixed(2)];
+            const pat4 = [+(31.2 * mult).toFixed(2), +(13.6 * mult).toFixed(2), +(-21.1 * mult).toFixed(2), +(-2.7 * mult).toFixed(2)];
 
             if (aira2026LineChart) {
-                aira2026LineChart.data.datasets[0].data = revSeries;
-                aira2026LineChart.data.datasets[1].data = ebitdarSeries;
-                aira2026LineChart.data.datasets[2].data = patSeries;
+                aira2026LineChart.data.datasets[0].data = [rev4[0], rev4[1], null, rev4[2], rev4[3]];
+                aira2026LineChart.data.datasets[1].data = [ebitdar4[0], ebitdar4[1], null, ebitdar4[2], ebitdar4[3]];
+                aira2026LineChart.data.datasets[2].data = [pat4[0], pat4[1], null, pat4[2], pat4[3]];
                 aira2026LineChart.update();
             }
             if (airaRevOnlyChart) {
-                airaRevOnlyChart.data.datasets[0].data = revSeries;
-                airaRevOnlyChart.options.scales.y.max = Math.ceil(revSeries[2] * 1.15);
+                airaRevOnlyChart.data.datasets[0].data = rev4;
+                airaRevOnlyChart.options.scales.y.max = Math.ceil(rev4[1] * 1.15);
                 airaRevOnlyChart.update();
             }
             if (airaEbitdarOnlyChart) {
-                airaEbitdarOnlyChart.data.datasets[0].data = ebitdarSeries;
-                airaEbitdarOnlyChart.options.scales.y.max = Math.ceil(ebitdarSeries[0] * 1.15);
+                airaEbitdarOnlyChart.data.datasets[0].data = ebitdar4;
+                airaEbitdarOnlyChart.options.scales.y.max = Math.ceil(ebitdar4[1] * 1.18);
                 airaEbitdarOnlyChart.update();
             }
             if (airaPatOnlyChart) {
-                airaPatOnlyChart.data.datasets[0].data = patSeries;
-                airaPatOnlyChart.data.datasets[0].pointBackgroundColor = patSeries.map(v => v >= 0 ? COLOR_PROFIT_EMERALD : COLOR_LOSS_CORAL);
-                airaPatOnlyChart.options.scales.y.min = Math.floor(patSeries[1] * 1.35);
-                airaPatOnlyChart.options.scales.y.max = Math.ceil(patSeries[0] * 1.35);
+                airaPatOnlyChart.data.datasets[0].data = pat4;
+                airaPatOnlyChart.data.datasets[0].backgroundColor = pat4.map(v => v >= 0 ? COLOR_PROFIT_EMERALD : COLOR_LOSS_CORAL);
+                airaPatOnlyChart.options.scales.y.min = Math.floor(pat4[2] * 1.35);
+                airaPatOnlyChart.options.scales.y.max = Math.ceil(pat4[0] * 1.35);
                 airaPatOnlyChart.update();
             }
         }
@@ -1302,44 +1332,70 @@
                 }
             });
 
-            // 4. Combined Trajectory Overview
+            // 4. Segmented Line Trajectory with Year Break (2025 | 2026)
             const ctx4 = document.getElementById('aira2026LineChart').getContext('2d');
             aira2026LineChart = new Chart(ctx4, {
                 type: 'line',
                 data: {
-                    labels: ['9M 2025 (Год назад)', 'Q1 2026 (1 кв.)', '9M 2026 (30.09.26)'],
+                    labels: ['9M 2025', 'FY 2025 (12M)', '│', 'Q1 2026', '9M 2026'],
                     datasets: [
                         {
-                            label: 'Выручка (+17.9% г/г)',
-                            data: [1096.7, 331.0, 1293.0],
+                            label: 'Выручка',
+                            data: [1096.7, 1453.9, null, 331.0, 1293.0],
                             borderColor: COLOR_AIRA,
                             backgroundColor: COLOR_AIRA_FILL,
+                            spanGaps: false,
                             fill: true,
-                            tension: 0.25,
+                            tension: 0.2,
                             borderWidth: 2.5,
                             pointRadius: 4
                         },
                         {
-                            label: 'EBITDAR (−5.7% г/г)',
-                            data: [262.2, 48.2, 247.3],
+                            label: 'EBITDAR',
+                            data: [262.2, 321.2, null, 48.2, 247.3],
                             borderColor: COLOR_PROFIT_EMERALD,
-                            tension: 0.25,
+                            spanGaps: false,
+                            tension: 0.2,
                             borderWidth: 2.5,
                             fill: false,
                             pointRadius: 4
                         },
                         {
-                            label: 'PAT (−$2.7M vs +$31.2M)',
-                            data: [31.2, -21.1, -2.7],
+                            label: 'PAT',
+                            data: [31.2, 13.6, null, -21.1, -2.7],
                             borderColor: COLOR_LOSS_CORAL,
                             borderDash: [4, 4],
-                            tension: 0.25,
+                            spanGaps: false,
+                            tension: 0.2,
                             borderWidth: 2,
                             fill: false,
                             pointRadius: 4
                         }
                     ]
                 },
+                plugins: [{
+                    id: 'chart4Break',
+                    afterDatasetsDraw(chart) {
+                        const { ctx, chartArea: { top, bottom }, scales: { x } } = chart;
+                        const xPos = x.getPixelForTick(2);
+                        ctx.save();
+                        ctx.beginPath();
+                        ctx.setLineDash([5, 4]);
+                        ctx.lineWidth = 2;
+                        ctx.strokeStyle = '#F43F5E';
+                        ctx.moveTo(xPos, top);
+                        ctx.lineTo(xPos, bottom);
+                        ctx.stroke();
+                        ctx.setLineDash([]);
+                        ctx.fillStyle = 'rgba(244, 63, 94, 0.18)';
+                        ctx.fillRect(xPos - 34, top + 2, 68, 15);
+                        ctx.font = '700 9px Inter, sans-serif';
+                        ctx.fillStyle = '#FDA4AF';
+                        ctx.textAlign = 'center';
+                        ctx.fillText('2025 │ 2026', xPos, top + 12.5);
+                        ctx.restore();
+                    }
+                }],
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
@@ -1348,7 +1404,13 @@
                         tooltip: { callbacks: { label: unitTooltip } }
                     },
                     scales: {
-                        x: { ticks: { color: '#cbd5e1', font: { size: 8.5 } }, grid: { color: '#1e293b' } },
+                        x: {
+                            ticks: {
+                                color: ctx => ctx.tick && ctx.tick.label === '│' ? '#F43F5E' : '#cbd5e1',
+                                font: { size: 8.5 }
+                            },
+                            grid: { color: '#1e293b' }
+                        },
                         y: { ticks: { color: '#94a3b8', font: { size: 9 } }, grid: { color: '#1e293b' } }
                     }
                 }
@@ -1434,26 +1496,23 @@
                 }
             });
 
-            // 7. Standalone Revenue Chart (Independent Scale)
+            // 7. Standalone Revenue Column Chart with Year Separator (9M 25 -> FY 25 | Q1 26 -> 9M 26)
             const ctx7 = document.getElementById('airaRevOnlyChart').getContext('2d');
             airaRevOnlyChart = new Chart(ctx7, {
-                type: 'line',
+                type: 'bar',
                 data: {
-                    labels: ['9M 2025', 'Q1 2026', '9M 2026'],
+                    labels: ['9M 2025', 'FY 2025 (12M)', 'Q1 2026', '9M 2026'],
                     datasets: [{
                         label: 'Выручка и прочие доходы',
-                        data: [1096.7, 331.0, 1293.0],
-                        borderColor: COLOR_AIRA,
-                        backgroundColor: 'rgba(59, 110, 230, 0.25)',
-                        fill: true,
-                        tension: 0.25,
-                        borderWidth: 3,
-                        pointRadius: 5,
-                        pointBackgroundColor: COLOR_AIRA,
-                        pointBorderColor: '#ffffff',
-                        pointBorderWidth: 1.5
+                        data: [1096.7, 1453.9, 331.0, 1293.0],
+                        backgroundColor: ['rgba(59, 110, 230, 0.65)', '#1D4ED8', 'rgba(96, 165, 250, 0.7)', '#3B82F6'],
+                        borderColor: ['#60A5FA', '#93C5FD', '#93C5FD', '#DBEAFE'],
+                        borderWidth: 1.5,
+                        borderRadius: 6,
+                        barThickness: 32
                     }]
                 },
+                plugins: [yearBreakPlugin],
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
@@ -1462,67 +1521,89 @@
                         tooltip: { callbacks: { label: unitTooltip } }
                     },
                     scales: {
-                        x: { ticks: { color: '#cbd5e1', font: { size: 9.5 } }, grid: { color: '#1e293b' } },
-                        y: { ticks: { color: '#94a3b8', font: { size: 9 } }, grid: { color: '#1e293b' }, beginAtZero: true, max: 1500 }
+                        x: { ticks: { color: '#cbd5e1', font: { size: 9 } }, grid: { display: false } },
+                        y: { ticks: { color: '#94a3b8', font: { size: 9 } }, grid: { color: '#1e293b' }, beginAtZero: true, max: 1680 }
                     }
                 }
             });
 
-            // 8. Standalone EBITDAR Chart (Independent Scale)
+            // 8. Standalone EBITDAR Combo Chart (Bar $ mln + Line Margin %) with Year Separator
             const ctx8 = document.getElementById('airaEbitdarOnlyChart').getContext('2d');
             airaEbitdarOnlyChart = new Chart(ctx8, {
-                type: 'line',
                 data: {
-                    labels: ['9M 2025 (23.9%)', 'Q1 2026 (14.6%)', '9M 2026 (19.1%)'],
-                    datasets: [{
-                        label: 'EBITDAR',
-                        data: [262.2, 48.2, 247.3],
-                        borderColor: COLOR_PROFIT_EMERALD,
-                        backgroundColor: 'rgba(16, 185, 129, 0.22)',
-                        fill: true,
-                        tension: 0.25,
-                        borderWidth: 3,
-                        pointRadius: 5,
-                        pointBackgroundColor: COLOR_PROFIT_EMERALD,
-                        pointBorderColor: '#ffffff',
-                        pointBorderWidth: 1.5
-                    }]
+                    labels: ['9M 2025', 'FY 2025 (12M)', 'Q1 2026', '9M 2026'],
+                    datasets: [
+                        {
+                            type: 'bar',
+                            label: 'EBITDAR',
+                            data: [262.2, 321.2, 48.2, 247.3],
+                            backgroundColor: ['rgba(16, 185, 129, 0.65)', '#059669', 'rgba(52, 211, 153, 0.7)', '#10B981'],
+                            borderRadius: 6,
+                            barThickness: 30,
+                            yAxisID: 'y'
+                        },
+                        {
+                            type: 'line',
+                            label: 'Маржа EBITDAR (%)',
+                            data: [23.9, 22.1, 14.6, 19.1],
+                            borderColor: COLOR_CRANE_GOLD,
+                            backgroundColor: COLOR_CRANE_GOLD,
+                            borderWidth: 2.5,
+                            pointRadius: 4,
+                            yAxisID: 'y1'
+                        }
+                    ]
                 },
+                plugins: [yearBreakPlugin],
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
                     plugins: {
-                        legend: { display: false },
-                        tooltip: { callbacks: { label: unitTooltip } }
+                        legend: { labels: { color: '#cbd5e1', font: { size: 8.5 } } },
+                        tooltip: {
+                            callbacks: {
+                                label: ctx => ctx.dataset.yAxisID === 'y1'
+                                    ? `Маржа EBITDAR: ${ctx.parsed.y}%`
+                                    : unitTooltip(ctx)
+                            }
+                        }
                     },
                     scales: {
-                        x: { ticks: { color: '#cbd5e1', font: { size: 9 } }, grid: { color: '#1e293b' } },
-                        y: { ticks: { color: '#94a3b8', font: { size: 9 } }, grid: { color: '#1e293b' }, beginAtZero: true, max: 310 }
+                        x: { ticks: { color: '#cbd5e1', font: { size: 9 } }, grid: { display: false } },
+                        y: {
+                            position: 'left',
+                            ticks: { color: '#94a3b8', font: { size: 9 } },
+                            grid: { color: '#1e293b' },
+                            beginAtZero: true,
+                            max: 380
+                        },
+                        y1: {
+                            position: 'right',
+                            min: 0,
+                            max: 30,
+                            ticks: { color: COLOR_CRANE_GOLD, font: { size: 9 }, callback: v => v + '%' },
+                            grid: { display: false }
+                        }
                     }
                 }
             });
 
-            // 9. Standalone PAT Chart (Independent Scale with Zero Baseline)
+            // 9. Standalone PAT Diverging Bar Chart (Positive Up / Negative Down) with Year Separator
             const ctx9 = document.getElementById('airaPatOnlyChart').getContext('2d');
-            const patPoints = [31.2, -21.1, -2.7];
+            const patPoints = [31.2, 13.6, -21.1, -2.7];
             airaPatOnlyChart = new Chart(ctx9, {
-                type: 'line',
+                type: 'bar',
                 data: {
-                    labels: ['9M 2025', 'Q1 2026', '9M 2026'],
+                    labels: ['9M 2025', 'FY 2025 (12M)', 'Q1 2026', '9M 2026'],
                     datasets: [{
                         label: 'Чистая прибыль / убыток (PAT)',
                         data: patPoints,
-                        borderColor: COLOR_CRANE_GOLD,
-                        backgroundColor: 'rgba(244, 63, 94, 0.14)',
-                        fill: true,
-                        tension: 0.25,
-                        borderWidth: 3,
-                        pointRadius: 5.5,
-                        pointBackgroundColor: patPoints.map(v => v >= 0 ? COLOR_PROFIT_EMERALD : COLOR_LOSS_CORAL),
-                        pointBorderColor: '#ffffff',
-                        pointBorderWidth: 1.5
+                        backgroundColor: patPoints.map(v => v >= 0 ? COLOR_PROFIT_EMERALD : COLOR_LOSS_CORAL),
+                        borderRadius: 6,
+                        barThickness: 32
                     }]
                 },
+                plugins: [yearBreakPlugin],
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
@@ -1531,11 +1612,11 @@
                         tooltip: { callbacks: { label: unitTooltip } }
                     },
                     scales: {
-                        x: { ticks: { color: '#cbd5e1', font: { size: 9.5 } }, grid: { color: '#1e293b' } },
+                        x: { ticks: { color: '#cbd5e1', font: { size: 9 } }, grid: { display: false } },
                         y: {
                             ticks: { color: '#94a3b8', font: { size: 9 } },
                             grid: {
-                                color: ctx => ctx.tick && ctx.tick.value === 0 ? '#64748b' : '#1e293b',
+                                color: ctx => ctx.tick && ctx.tick.value === 0 ? '#94a3b8' : '#1e293b',
                                 lineWidth: ctx => ctx.tick && ctx.tick.value === 0 ? 1.8 : 1
                             },
                             min: -30,
