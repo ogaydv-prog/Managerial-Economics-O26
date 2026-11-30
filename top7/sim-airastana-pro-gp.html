@@ -61,6 +61,70 @@
             border-radius: 0 0 1rem 1rem;
         }
 
+        /* 3D Flip Card Styles for Monitoring Cards 3, 5, 6, 9 */
+        .flip-container {
+            perspective: 1100px;
+            min-height: 274px;
+        }
+        .flip-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            min-height: 274px;
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-container.is-flipped .flip-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-front, .flip-back {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 1rem;
+        }
+        .flip-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(160deg, #0f172a 0%, #091124 100%);
+            border: 1px solid #2563eb;
+            box-shadow: 0 10px 30px -10px rgba(37, 99, 235, 0.35);
+            overflow-y: auto;
+        }
+        .flip-btn {
+            background: rgba(30, 41, 59, 0.85);
+            border: 1px solid #334155;
+            color: #93c5fd;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+        .flip-btn:hover {
+            background: #1d4ed8;
+            border-color: #60a5fa;
+            color: #ffffff;
+        }
+
+        /* Fleet Isotype Grid (1 icon = 1 aircraft) */
+        .fleet-grid {
+            display: grid;
+            grid-template-columns: repeat(25, minmax(0, 1fr));
+            gap: 2px;
+            align-content: start;
+        }
+        .fleet-plane-icon {
+            font-size: 7.5px;
+            line-height: 1;
+            display: inline-block;
+            transform: rotate(-45deg);
+        }
+
         .slider-box {
             background: #090d16;
             border: 1px solid #334155;
@@ -158,7 +222,7 @@
                     <span class="text-slate-600">|</span>
                     <span class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-[#F59E0B]"></span>UAL</span>
                     <span class="text-slate-600">|</span>
-                    <span class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-[#64748B]"></span>AAL</span>
+                    <span class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-[#94A3B8]"></span>AAL</span>
                 </div>
             </div>
         </header>
@@ -254,7 +318,7 @@
                 <div class="custom-card p-5 rounded-2xl space-y-3">
                     <h4 class="font-bold text-xs sm:text-sm text-amber-400 uppercase">Уровень 2. Внешняя олигополия (Рынки, Хабы, Транзит)</h4>
                     <div class="space-y-2.5 card-desc">
-                        <p><strong class="text-white">• Внутренние маршруты (City-Pairs):</strong> Олигополия с доминиющей группой против SCAT и Qazaq Air. Высокие барьеры входа связаны с дефицитом слотов в аэропорту Алматы и капиталоёмкостью флота.</p>
+                        <p><strong class="text-white">• Внутренние маршруты (City-Pairs):</strong> Олигополия с доминирующей группой против SCAT и Qazaq Air. Высокие барьеры входа связаны с дефицитом слотов в аэропорту Алматы и капиталоёмкостью флота.</p>
                         <p><strong class="text-white">• Международные направления (~36% доли без РФ):</strong> Конкуренция сопоставима с моделью Бертрана/Курно против зарубежных сетевых и ближневосточных хабовых перевозчиков (Turkish Airlines, Flydubai, Air Arabia, европейские и азиатские компании).</p>
                         <p><strong class="text-white">• Хабы и транзит:</strong> Переброска мощностей на международные линии в 2026 г. усиливает роль Алматы и Астаны как транзитных узлов между Азией и Европой.</p>
                     </div>
@@ -474,6 +538,82 @@
                 </table>
             </div>
 
+            <!-- Visual Fleet Isotype Card (1 icon = 1 aircraft, 4 columns) -->
+            <div class="custom-card p-5 rounded-2xl border-t-4 border-t-blue-500 space-y-4">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-slate-800 pb-3">
+                    <div>
+                        <h4 class="font-bold text-xs sm:text-sm text-white uppercase flex items-center gap-2">
+                            <i class="fa-solid fa-plane-departure text-blue-400"></i>
+                            Флот: Масштаб Магистрального Парка Воздушных Судов (1 иконка = 1 самолёт)
+                        </h4>
+                        <p class="source-note">Наглядное сопоставление основного магистрального флота (Mainline Fleet) по данным отчётности FY 2025 / 2026: <strong>62 ВС</strong> у Air Astana Group против <strong>~1 000 ВС</strong> у каждого из гигантов США.</p>
+                    </div>
+                    <span class="text-[10px] bg-slate-800 text-slate-300 border border-slate-700 px-2.5 py-1 rounded-lg font-semibold shrink-0">Масштаб 1:1 (Mainline)</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Column 1: Air Astana Group (62 blue planes) -->
+                    <div class="bg-slate-950/90 border border-blue-500/40 rounded-xl p-3.5 flex flex-col justify-between space-y-3">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="text-xs font-extrabold text-[#3B6EE6] uppercase block">Air Astana Group</span>
+                                <span class="text-[10px] text-slate-400">Air Astana + FlyArystan</span>
+                            </div>
+                            <span class="text-lg font-extrabold text-white brand-heading">62 ВС</span>
+                        </div>
+                        <div id="fleet-grid-aira" class="fleet-grid min-h-[265px] p-2 bg-slate-900/60 rounded-lg border border-slate-800/80" aria-label="62 самолёта Air Astana Group"></div>
+                        <p class="text-[10.5px] text-slate-300 leading-snug">
+                            Рост с 57 ВС (нач. 2025 г.) до <strong class="text-blue-300">62 ВС</strong> (A320/A321neo, B767, E2). План расширения парка до <strong class="text-white">84 ВС</strong> к 2029 г.
+                        </p>
+                    </div>
+
+                    <!-- Column 2: Delta Air Lines (992 red planes) -->
+                    <div class="bg-slate-950/90 border border-rose-500/40 rounded-xl p-3.5 flex flex-col justify-between space-y-3">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="text-xs font-extrabold text-[#EF4444] uppercase block">Delta Air Lines</span>
+                                <span class="text-[10px] text-slate-400">Mainline Fleet (SEC 10-K)</span>
+                            </div>
+                            <span class="text-lg font-extrabold text-white brand-heading">992 ВС</span>
+                        </div>
+                        <div id="fleet-grid-delta" class="fleet-grid min-h-[265px] p-2 bg-slate-900/60 rounded-lg border border-slate-800/80" aria-label="992 самолёта Delta Air Lines"></div>
+                        <p class="text-[10.5px] text-slate-300 leading-snug">
+                            Магистральный парк: <strong class="text-rose-300">992 ВС</strong> (в <strong class="text-white">16.0×</strong> больше Air Astana). С учётом региональных партнёров Delta Connection — ~1 290 ВС.
+                        </p>
+                    </div>
+
+                    <!-- Column 3: United Airlines (1056 gold planes) -->
+                    <div class="bg-slate-950/90 border border-amber-500/40 rounded-xl p-3.5 flex flex-col justify-between space-y-3">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="text-xs font-extrabold text-[#F59E0B] uppercase block">United Airlines</span>
+                                <span class="text-[10px] text-slate-400">Mainline Fleet (SEC 10-K)</span>
+                            </div>
+                            <span class="text-lg font-extrabold text-white brand-heading">1 056 ВС</span>
+                        </div>
+                        <div id="fleet-grid-united" class="fleet-grid min-h-[265px] p-2 bg-slate-900/60 rounded-lg border border-slate-800/80" aria-label="1056 самолётов United Airlines"></div>
+                        <p class="text-[10.5px] text-slate-300 leading-snug">
+                            Крупнейший магистральный парк в мире: <strong class="text-amber-300">1 056 ВС</strong> (в <strong class="text-white">17.0×</strong> больше Air Astana). С учётом United Express — ~1 460 ВС.
+                        </p>
+                    </div>
+
+                    <!-- Column 4: American Airlines (1009 silver planes) -->
+                    <div class="bg-slate-950/90 border border-slate-400/40 rounded-xl p-3.5 flex flex-col justify-between space-y-3">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="text-xs font-extrabold text-[#CBD5E1] uppercase block">American Airlines</span>
+                                <span class="text-[10px] text-slate-400">Mainline Fleet (SEC 10-K)</span>
+                            </div>
+                            <span class="text-lg font-extrabold text-white brand-heading">1 009 ВС</span>
+                        </div>
+                        <div id="fleet-grid-american" class="fleet-grid min-h-[265px] p-2 bg-slate-900/60 rounded-lg border border-slate-800/80" aria-label="1009 самолётов American Airlines"></div>
+                        <p class="text-[10.5px] text-slate-300 leading-snug">
+                            Магистральный парк: <strong class="text-slate-200">1 009 ВС</strong> (в <strong class="text-white">16.3×</strong> больше Air Astana). С учётом региональной сети American Eagle — ~1 570 ВС.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
             <!-- Qualitative Strategic Nuances -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div class="custom-card p-5 rounded-2xl border-t-4 border-t-rose-500 space-y-2">
@@ -503,7 +643,7 @@
             <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
                     <h3 class="text-sm sm:text-base font-bold text-white">Визуальное Сопоставление и Динамика 2025–2026 (с Разделением Календарных Лет)</h3>
-                    <p class="card-desc">Официальные результаты Air Astana Group (ir.airastana.com). Красная пунктирная вертикаль в графиках 4, 7–9 обозначает <strong class="text-rose-400">конец 2025 г. / обнуление накопительного итога (YTD)</strong> в 2026 г. Курс пересчёта: <strong class="text-white">458.13 ₸/$</strong>.</p>
+                    <p class="card-desc">Официальные результаты Air Astana Group (ir.airastana.com). Нажмите <strong class="text-blue-300">«Пояснение ↻»</strong> на карточках 3, 5, 6 и 9 для просмотра методической справки на обороте. Курс: <strong class="text-white">458.13 ₸/$</strong>.</p>
                 </div>
                 <div class="flex items-center bg-slate-950 border border-slate-800 p-1 rounded-xl shrink-0">
                     <button onclick="setCurrency('usd')" id="btn-usd" class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-blue-600 text-white">$ USD</button>
@@ -536,11 +676,11 @@
                 </div>
             </div>
 
-            <!-- 9 Diverse Chart Cards (3x3 Grid with Year-Break Boundary) -->
+            <!-- 9 Diverse Chart Cards (3x3 Grid with Year-Break Boundary & Flippable Explanations on 3, 5, 6, 9) -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                 
                 <!-- Chart 1: Nested Doughnut -->
-                <div class="custom-card p-4 rounded-2xl flex flex-col justify-between space-y-2">
+                <div class="custom-card p-4 rounded-2xl flex flex-col justify-between space-y-2 min-h-[274px]">
                     <div>
                         <h4 class="font-bold text-xs text-blue-400">1. Внутренний Рынок РК: Группа (Внеш.) vs Бренды (Внутр.)</h4>
                         <p class="source-note">Внешнее кольцо: Air Astana Group 66% (HHI = 5 062)</p>
@@ -551,7 +691,7 @@
                 </div>
 
                 <!-- Chart 2: Combo Bar + Line (Total Revenue vs Revenue per Aircraft) -->
-                <div class="custom-card p-4 rounded-2xl flex flex-col justify-between space-y-2">
+                <div class="custom-card p-4 rounded-2xl flex flex-col justify-between space-y-2 min-h-[274px]">
                     <div>
                         <h4 class="font-bold text-xs text-blue-400">2. Масштаб Выручки ($ млрд) и Выручка на 1 ВС ($ млн)</h4>
                         <p class="source-note">Столбцы — общая выручка; линия — удельная выручка на 1 самолёт</p>
@@ -561,19 +701,43 @@
                     </div>
                 </div>
 
-                <!-- Chart 3: Horizontal Bar Chart for Operating Margin -->
-                <div class="custom-card p-4 rounded-2xl flex flex-col justify-between space-y-2">
-                    <div>
-                        <h4 class="font-bold text-xs text-blue-400">3. GAAP / IFRS Operating Margin FY 2025 (%)</h4>
-                        <p class="source-note">Горизонтальный рейтинг операционной эффективности</p>
-                    </div>
-                    <div class="relative w-full h-48">
-                        <canvas id="opMarginHorizChart"></canvas>
+                <!-- Chart 3: FLIPPABLE Horizontal Bar Chart for Operating Margin -->
+                <div class="flip-container" id="flip-card-3">
+                    <div class="flip-inner">
+                        <!-- Front -->
+                        <div class="flip-front custom-card p-4 flex flex-col justify-between space-y-2">
+                            <div class="flex justify-between items-start gap-2">
+                                <div>
+                                    <h4 class="font-bold text-xs text-blue-400">3. GAAP / IFRS Operating Margin FY 2025 (%)</h4>
+                                    <p class="source-note">Горизонтальный рейтинг операционной эффективности</p>
+                                </div>
+                                <button type="button" onclick="toggleFlipCard('flip-card-3')" class="flip-btn" title="Показать пояснение">Пояснение ↻</button>
+                            </div>
+                            <div class="relative w-full h-48">
+                                <canvas id="opMarginHorizChart"></canvas>
+                            </div>
+                        </div>
+                        <!-- Back -->
+                        <div class="flip-back p-4 flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-center border-b border-slate-800 pb-1.5">
+                                    <span class="text-xs font-bold text-blue-300"><i class="fa-solid fa-circle-info mr-1"></i>Что такое Operating Margin?</span>
+                                    <button type="button" onclick="toggleFlipCard('flip-card-3')" class="flip-btn">График ↺</button>
+                                </div>
+                                <p class="text-[11.5px] leading-relaxed text-slate-200">
+                                    <strong class="text-white">Операционная маржа (EBIT / Выручка)</strong> показывает, сколько центов прибыли с каждого доллара выручки остаётся от основной лётной деятельности <strong class="text-white">после</strong> оплаты топлива, зарплат, аэропортовых сборов и амортизации флота, но <strong class="text-white">до</strong> уплаты процентов по долгу и налогов.
+                                </p>
+                                <p class="text-[11.5px] leading-relaxed text-slate-300">
+                                    <strong class="text-blue-300">Вывод:</strong> Показатель Air Astana (<strong>11.2%</strong>) опережает US Majors (9.2% у Delta, 2.7% у American) за счёт более низкой базы затрат (CASK) и высокой доли международных маршрутов.
+                                </p>
+                            </div>
+                            <span class="text-[10px] text-slate-400">Источники: МСФО Air Astana (FY25), SEC Form 10-K (DAL, UAL, AAL).</span>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Chart 4: Segmented Trajectory (2025 YTD | Year Break | 2026 YTD) -->
-                <div class="custom-card p-4 rounded-2xl flex flex-col justify-between space-y-2">
+                <div class="custom-card p-4 rounded-2xl flex flex-col justify-between space-y-2 min-h-[274px]">
                     <div>
                         <h4 class="font-bold text-xs text-blue-400">4. Сводная Динамика по Годам: 2025 vs 2026 (с разрывом)</h4>
                         <p class="source-note" id="chart4-subtitle">9M 25 → FY 25 (12M) | <span class="text-rose-400 font-semibold">Новый год</span> | Q1 26 → 9M 26</p>
@@ -583,30 +747,78 @@
                     </div>
                 </div>
 
-                <!-- Chart 5: Horizontal Lollipop Chart for Load Factor (80-85% zoomed band) -->
-                <div class="custom-card p-4 rounded-2xl flex flex-col justify-between space-y-2">
-                    <div>
-                        <h4 class="font-bold text-xs text-blue-400">5. Load Factor FY 2025 (Точечный профиль 80–85%)</h4>
-                        <p class="source-note">Ось 80–85% (truncated axis): точная разница до 0.1%</p>
-                    </div>
-                    <div class="relative w-full h-48">
-                        <canvas id="lfLollipopChart"></canvas>
+                <!-- Chart 5: FLIPPABLE Horizontal Lollipop Chart for Load Factor (80-85% zoomed band) -->
+                <div class="flip-container" id="flip-card-5">
+                    <div class="flip-inner">
+                        <!-- Front -->
+                        <div class="flip-front custom-card p-4 flex flex-col justify-between space-y-2">
+                            <div class="flex justify-between items-start gap-2">
+                                <div>
+                                    <h4 class="font-bold text-xs text-blue-400">5. Load Factor FY 2025 (Точечный профиль 80–85%)</h4>
+                                    <p class="source-note">Ось 80–85% (truncated axis): точная разница до 0.1%</p>
+                                </div>
+                                <button type="button" onclick="toggleFlipCard('flip-card-5')" class="flip-btn" title="Показать пояснение">Пояснение ↻</button>
+                            </div>
+                            <div class="relative w-full h-48">
+                                <canvas id="lfLollipopChart"></canvas>
+                            </div>
+                        </div>
+                        <!-- Back -->
+                        <div class="flip-back p-4 flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-center border-b border-slate-800 pb-1.5">
+                                    <span class="text-xs font-bold text-cyan-300"><i class="fa-solid fa-plane-up mr-1"></i>Что такое Load Factor (PLF)?</span>
+                                    <button type="button" onclick="toggleFlipCard('flip-card-5')" class="flip-btn">График ↺</button>
+                                </div>
+                                <p class="text-[11.5px] leading-relaxed text-slate-200">
+                                    <strong class="text-white">Passenger Load Factor (Коэффициент загрузки кресел)</strong> = <span class="text-cyan-300 font-semibold">RPK / ASK × 100%</span> — доля реально занятых пассажирами кресло-километров от общего выставленного предложения.
+                                </p>
+                                <p class="text-[11.5px] leading-relaxed text-slate-300">
+                                    <strong class="text-cyan-300">Экономический смысл:</strong> Показатель <strong>82.7%</strong> у Air Astana находится на уровне глобальных лидеров (82.0–83.6%). Гнаться за 95% любой ценой невыгодно: сверхвысокая загрузка часто достигается демпингом и снижает средний тариф (Yield).
+                                </p>
+                            </div>
+                            <span class="text-[10px] text-slate-400">RPK — платный пассажирооборот; ASK — предельный пассажирооборот.</span>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Chart 6: Horizontal Bar Chart for Net Leverage -->
-                <div class="custom-card p-4 rounded-2xl flex flex-col justify-between space-y-2">
-                    <div>
-                        <h4 class="font-bold text-xs text-blue-400">6. Долговой Леверидж (Net Debt / EBITDAR, ×)</h4>
-                        <p class="source-note">Горизонтальное сравнение долговой нагрузки</p>
-                    </div>
-                    <div class="relative w-full h-48">
-                        <canvas id="leverageHorizChart"></canvas>
+                <!-- Chart 6: FLIPPABLE Horizontal Bar Chart for Net Leverage -->
+                <div class="flip-container" id="flip-card-6">
+                    <div class="flip-inner">
+                        <!-- Front -->
+                        <div class="flip-front custom-card p-4 flex flex-col justify-between space-y-2">
+                            <div class="flex justify-between items-start gap-2">
+                                <div>
+                                    <h4 class="font-bold text-xs text-blue-400">6. Долговой Леверидж (Net Debt / EBITDAR, ×)</h4>
+                                    <p class="source-note">Горизонтальное сравнение долговой нагрузки</p>
+                                </div>
+                                <button type="button" onclick="toggleFlipCard('flip-card-6')" class="flip-btn" title="Показать пояснение">Пояснение ↻</button>
+                            </div>
+                            <div class="relative w-full h-48">
+                                <canvas id="leverageHorizChart"></canvas>
+                            </div>
+                        </div>
+                        <!-- Back -->
+                        <div class="flip-back p-4 flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-center border-b border-slate-800 pb-1.5">
+                                    <span class="text-xs font-bold text-amber-300"><i class="fa-solid fa-scale-unbalanced mr-1"></i>Долговой Леверидж (Net Debt / EBITDAR)</span>
+                                    <button type="button" onclick="toggleFlipCard('flip-card-6')" class="flip-btn">График ↺</button>
+                                </div>
+                                <p class="text-[11.5px] leading-relaxed text-slate-200">
+                                    Показывает, <strong class="text-white">за сколько лет</strong> компания способна полностью погасить чистый долг (включая лизинговые обязательства по МСФО 16) за счёт своего операционного денежного потока до аренды (EBITDAR).
+                                </p>
+                                <p class="text-[11.5px] leading-relaxed text-slate-300">
+                                    <strong class="text-amber-300">Ориентиры отрасли:</strong> Уровень <strong class="text-emerald-300">1.9× у Air Astana</strong> считается консервативным и устойчивым (норма &lt; 2.5×), тогда как <strong>4.9× у American Airlines</strong> ($30.7 млрд долга) делает прибыль крайне уязвимой к процентным ставкам.
+                                </p>
+                            </div>
+                            <span class="text-[10px] text-slate-400">Net Debt = Краткосрочный и долгосрочный долг + лизинг − кэш.</span>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Chart 7: Standalone Revenue Bar Chart with Year Separator -->
-                <div class="custom-card p-4 rounded-2xl flex flex-col justify-between space-y-2 border-t-2 border-t-[#3B6EE6]">
+                <div class="custom-card p-4 rounded-2xl flex flex-col justify-between space-y-2 border-t-2 border-t-[#3B6EE6] min-h-[274px]">
                     <div>
                         <h4 class="font-bold text-xs text-blue-400">7. Выручка Air Astana (нарастающий итог по годам)</h4>
                         <p class="source-note">2025: $1 096.7M → $1 453.9M | 2026: $331.0M → <span class="text-emerald-400 font-semibold">$1 293.0M (+17.9%)</span></p>
@@ -617,7 +829,7 @@
                 </div>
 
                 <!-- Chart 8: Standalone EBITDAR Combo (Bar $ + Line Margin %) with Year Separator -->
-                <div class="custom-card p-4 rounded-2xl flex flex-col justify-between space-y-2 border-t-2 border-t-emerald-500">
+                <div class="custom-card p-4 rounded-2xl flex flex-col justify-between space-y-2 border-t-2 border-t-emerald-500 min-h-[274px]">
                     <div>
                         <h4 class="font-bold text-xs text-emerald-400">8. EBITDAR ($ млн) и Маржа EBITDAR (%) по Годам</h4>
                         <p class="source-note">2025: $262.2M (23.9%) → $321.2M (22.1%) | 2026: $48.2M → <span class="text-amber-300 font-semibold">$247.3M (19.1%)</span></p>
@@ -627,14 +839,38 @@
                     </div>
                 </div>
 
-                <!-- Chart 9: Standalone PAT Diverging Bar Chart with Year Separator -->
-                <div class="custom-card p-4 rounded-2xl flex flex-col justify-between space-y-2 border-t-2 border-t-rose-500">
-                    <div>
-                        <h4 class="font-bold text-xs text-rose-400">9. Чистая Прибыль / Убыток PAT (от нулевой оси)</h4>
-                        <p class="source-note">2025: +$31.2M → +$13.6M (итог года) | 2026: −$21.1M → <span class="text-rose-400 font-semibold">−$2.7M</span></p>
-                    </div>
-                    <div class="relative w-full h-48">
-                        <canvas id="airaPatOnlyChart"></canvas>
+                <!-- Chart 9: FLIPPABLE Standalone PAT Diverging Bar Chart with Year Separator -->
+                <div class="flip-container" id="flip-card-9">
+                    <div class="flip-inner">
+                        <!-- Front -->
+                        <div class="flip-front custom-card p-4 flex flex-col justify-between space-y-2 border-t-2 border-t-rose-500">
+                            <div class="flex justify-between items-start gap-2">
+                                <div>
+                                    <h4 class="font-bold text-xs text-rose-400">9. Чистая Прибыль / Убыток PAT (от нулевой оси)</h4>
+                                    <p class="source-note">2025: +$31.2M → +$13.6M | 2026: −$21.1M → <span class="text-rose-400 font-semibold">−$2.7M</span></p>
+                                </div>
+                                <button type="button" onclick="toggleFlipCard('flip-card-9')" class="flip-btn" title="Показать пояснение">Пояснение ↻</button>
+                            </div>
+                            <div class="relative w-full h-48">
+                                <canvas id="airaPatOnlyChart"></canvas>
+                            </div>
+                        </div>
+                        <!-- Back -->
+                        <div class="flip-back p-4 flex flex-col justify-between border-t-2 border-t-rose-500">
+                            <div class="space-y-1.5">
+                                <div class="flex justify-between items-center border-b border-slate-800 pb-1.5">
+                                    <span class="text-xs font-bold text-rose-300"><i class="fa-solid fa-chart-line mr-1"></i>Почему −$21.1M в Q1 и как сократили до −$2.7M?</span>
+                                    <button type="button" onclick="toggleFlipCard('flip-card-9')" class="flip-btn">График ↺</button>
+                                </div>
+                                <p class="text-[11px] leading-snug text-slate-200">
+                                    <strong class="text-rose-300">1. Убыток Q1 2026 (−$21.1 млн):</strong> Наложились слабый зимний сезон и внеплановые инспекции двигателей <strong class="text-white">Pratt &amp; Whitney PW1100G</strong> — часть Airbus A320neo простаивала, а CASK подскочил на +19.8% г/г (до 7.30¢ при RASK 7.01¢).
+                                </p>
+                                <p class="text-[11px] leading-snug text-slate-200">
+                                    <strong class="text-emerald-300">2. Сокращение в ~8–10 раз за Q2–Q3 (+$18.4 млн прибыли за 6 мес.):</strong> Пиковый летний спрос поднял RASK за 9M до <strong class="text-white">7.45¢</strong> против CASK <strong class="text-white">7.15¢</strong> (спред +0.30¢), плюс группа перебросила ёмкости с внутренних линий на более доходные международные рейсы.
+                                </p>
+                            </div>
+                            <span class="text-[10px] text-slate-400">Итог 9M 2026: −$21.1M (Q1) + $18.4M (Q2–Q3) = −$2.7M (почти безубыточность).</span>
+                        </div>
                     </div>
                 </div>
 
@@ -892,6 +1128,33 @@
         const KZT_RATE_NOV28 = 458.13;
         const EUR_RATE_NOV28 = 0.95;
 
+        function toggleFlipCard(cardId) {
+            const el = document.getElementById(cardId);
+            if (el) el.classList.toggle('is-flipped');
+        }
+
+        // Отрисовка точного количества самолётов 1:1 во 2-й вкладке
+        function renderFleetIsotypes() {
+            const fleets = [
+                { id: 'fleet-grid-aira', count: 62, color: '#3B6EE6' },
+                { id: 'fleet-grid-delta', count: 992, color: '#EF4444' },
+                { id: 'fleet-grid-united', count: 1056, color: '#F59E0B' },
+                { id: 'fleet-grid-american', count: 1009, color: '#CBD5E1' }
+            ];
+            fleets.forEach(f => {
+                const container = document.getElementById(f.id);
+                if (!container || container.children.length > 0) return;
+                const frag = document.createDocumentFragment();
+                for (let i = 0; i < f.count; i++) {
+                    const icon = document.createElement('i');
+                    icon.className = 'fa-solid fa-plane fleet-plane-icon';
+                    icon.style.color = f.color;
+                    frag.appendChild(icon);
+                }
+                container.appendChild(frag);
+            });
+        }
+
         // Плагин вертикальной красной линии раздела календарных лет (между индексом 1: FY 2025 и индексом 2: Q1 2026)
         const yearBreakPlugin = {
             id: 'yearBreakLine',
@@ -909,7 +1172,6 @@
                 ctx.lineTo(xPos, bottom);
                 ctx.stroke();
 
-                // Плашка-подпись "2025 | 2026" сверху линии
                 ctx.setLineDash([]);
                 ctx.fillStyle = 'rgba(244, 63, 94, 0.18)';
                 ctx.fillRect(xPos - 34, top + 2, 68, 15);
@@ -1001,6 +1263,7 @@
             activeBtn.classList.remove('text-slate-300');
 
             if (tabId === 'audit2025' && !airaPerfChart) initAuditCharts();
+            if (tabId === 'benchmark') renderFleetIsotypes();
             if (tabId === 'kase2026' && !nestedShareChart) initMonitoringCharts();
             if (tabId === 'simulator' && !simTrTcChart) initSimCharts();
         }
@@ -1064,7 +1327,6 @@
             }
 
             const mult = curr === 'kzt' ? (KZT_RATE_NOV28 / 1000) : (curr === 'eur' ? EUR_RATE_NOV28 : 1);
-            // 4 точки: 9M 25, FY 25 (12M), Q1 26, 9M 26
             const rev4 = [+(1096.7 * mult).toFixed(2), +(1453.9 * mult).toFixed(2), +(331.0 * mult).toFixed(2), +(1293.0 * mult).toFixed(2)];
             const ebitdar4 = [+(262.2 * mult).toFixed(2), +(321.2 * mult).toFixed(2), +(48.2 * mult).toFixed(2), +(247.3 * mult).toFixed(2)];
             const pat4 = [+(31.2 * mult).toFixed(2), +(13.6 * mult).toFixed(2), +(-21.1 * mult).toFixed(2), +(-2.7 * mult).toFixed(2)];
@@ -1751,7 +2013,10 @@
             }
         }
 
-        window.addEventListener('DOMContentLoaded', loadAnswers);
+        window.addEventListener('DOMContentLoaded', () => {
+            loadAnswers();
+            renderFleetIsotypes();
+        });
     </script>
 </body>
 </html>
