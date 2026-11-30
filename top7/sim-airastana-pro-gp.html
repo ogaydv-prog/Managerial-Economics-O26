@@ -498,12 +498,12 @@
             <p class="source-note">Примечание Non-GAAP: Adjusted Revenue Delta ($58.3 млрд) исключает продажи сторонним покупателям нефтеперерабатывающего подразделения Monroe Energy ($5.1 млрд). CASM-ex исключает авиатопливо, распределение прибыли и разовые статьи. Источники: SEC Form 10-K (DAL, UAL, AAL за 2025 г.), IR Air Astana.</p>
         </div>
 
-        <!-- TAB 3: MONITORING 2026 & COMPARATIVE CHARTS (ВАША ВЕРСИЯ С 6 РАЗНЫМИ ТИПАМИ ДИАГРАММ) -->
+        <!-- TAB 3: MONITORING 2026 & COMPARATIVE CHARTS -->
         <div id="content-kase2026" class="tab-content space-y-6 hidden">
             <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
-                    <h3 class="text-sm sm:text-base font-bold text-white">Визуальное Сопоставление и Динамика 2026</h3>
-                    <p class="card-desc">Валютный пересчёт по официальному курсу Нацбанка РК на <strong class="text-white">28.11.2026: 458.13 KZT/USD</strong> (и 0.95 EUR/USD).</p>
+                    <h3 class="text-sm sm:text-base font-bold text-white">Визуальное Сопоставление и Динамика 2026 (9M YoY: по 30.09.2026)</h3>
+                    <p class="card-desc">Официальные результаты Air Astana Group за 9M 2026 (ir.airastana.com). Валютный пересчёт по курсу <strong class="text-white">458.13 ₸/$</strong> (и 0.95 EUR/USD).</p>
                 </div>
                 <div class="flex items-center bg-slate-950 border border-slate-800 p-1 rounded-xl shrink-0">
                     <button onclick="setCurrency('usd')" id="btn-usd" class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-blue-600 text-white">$ USD</button>
@@ -512,27 +512,27 @@
                 </div>
             </div>
 
-            <!-- KPIs for 9M 2026 -->
+            <!-- KPIs for 9M 2026 with YoY Changes -->
             <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
                 <div class="kpi-card p-4 rounded-2xl">
-                    <span class="text-[11px] font-bold text-blue-300 uppercase">Выручка Air Astana (9M 2026)</span>
+                    <span class="text-[11px] font-bold text-blue-300 uppercase">Выручка и прочие доходы (9M 26)</span>
                     <p class="text-xl font-extrabold text-white mt-1 brand-heading" id="kpi-rev">$1 293.0 млн</p>
-                    <span class="text-xs text-slate-300" id="rate-note-rev">Базовая валюта отчётности: USD</span>
+                    <span class="text-xs text-emerald-400 font-semibold" id="rate-note-rev">+17.9% г/г (9M 25: $1 096.7 млн)</span>
                 </div>
                 <div class="kpi-card p-4 rounded-2xl">
-                    <span class="text-[11px] font-bold text-blue-300 uppercase">EBITDAR (9M 2026)</span>
-                    <p class="text-xl font-extrabold text-white mt-1 brand-heading" id="kpi-ebitdar">$247.3 млн</p>
-                    <span class="text-xs text-blue-200">Маржа EBITDAR: 19.1%</span>
+                    <span class="text-[11px] font-bold text-blue-300 uppercase">EBITDAR &amp; Маржа (9M 26)</span>
+                    <p class="text-xl font-extrabold text-white mt-1 brand-heading" id="kpi-ebitdar">$247.3 млн (19.1%)</p>
+                    <span class="text-xs text-amber-300 font-semibold" id="rate-note-ebitdar">−5.7% г/г | Маржа −4.8 п.п. (с 23.9%)</span>
                 </div>
                 <div class="kpi-card p-4 rounded-2xl">
-                    <span class="text-[11px] font-bold text-emerald-300 uppercase">Денежные Средства (9M 2026)</span>
-                    <p class="text-xl font-extrabold text-white mt-1 brand-heading" id="kpi-cash">$511.5 млн</p>
-                    <span class="text-xs text-emerald-400 font-semibold">Net Debt / EBITDAR = 1.9×</span>
+                    <span class="text-[11px] font-bold text-rose-300 uppercase">Чистая Прибыль PAT (9M 26)</span>
+                    <p class="text-xl font-extrabold text-rose-400 mt-1 brand-heading" id="kpi-pat">−$2.7 млн</p>
+                    <span class="text-xs text-slate-300" id="rate-note-pat">против +$31.2 млн в 9M 2025</span>
                 </div>
                 <div class="kpi-card p-4 rounded-2xl">
-                    <span class="text-[11px] font-bold text-amber-300 uppercase">Спред RASK – CASK (9M 2026)</span>
-                    <p class="text-xl font-extrabold text-white mt-1 brand-heading">+0.30¢ / ASK</p>
-                    <span class="text-xs text-amber-300 font-semibold">RASK 7.45¢ vs CASK 7.15¢</span>
+                    <span class="text-[11px] font-bold text-emerald-300 uppercase">Денежные Средства &amp; Спред</span>
+                    <p class="text-xl font-extrabold text-white mt-1 brand-heading" id="kpi-cash">$511.5 млн | +0.30¢</p>
+                    <span class="text-xs text-emerald-400 font-semibold" id="rate-note-cash">Net Debt / EBITDAR = 1.9×</span>
                 </div>
             </div>
 
@@ -572,11 +572,11 @@
                     </div>
                 </div>
 
-                <!-- Chart 4: Line / Area Trajectory for Air Astana 2026 -->
+                <!-- Chart 4: YoY Trajectory 9M 2025 -> Q1 2026 -> 9M 2026 -->
                 <div class="custom-card p-4 rounded-2xl flex flex-col justify-between space-y-2">
                     <div>
-                        <h4 class="font-bold text-xs text-blue-400">4. Траектория Air Astana 2026: Q1 → 9M ($ млн)</h4>
-                        <p class="source-note">Линейная динамика: Выручка, EBITDAR и выход PAT</p>
+                        <h4 class="font-bold text-xs text-blue-400">4. Годовая Траектория Air Astana: 9M 25 → Q1 26 → 9M 26</h4>
+                        <p class="source-note" id="chart4-subtitle">9M YoY: Выручка +17.9% ($1 293M) | EBITDAR −5.7% ($247.3M) | PAT −$2.7M vs +$31.2M</p>
                     </div>
                     <div class="relative w-full h-48">
                         <canvas id="aira2026LineChart"></canvas>
@@ -606,9 +606,10 @@
                 </div>
 
             </div>
+            <p class="source-note">Справка (ir.airastana.com, период по 30.09.2026): EBITDAR (Earnings Before Interest, Taxes, Depreciation, Amortisation and Rent) за 9M 2026 составил $247.3 млн (−5.7% г/г, маржа 19.1% против 23.9% в 9M 2025), выручка и прочие доходы — $1 293.0 млн (+17.9% г/г), чистый убыток после налогообложения (PAT) — −$2.7 млн против +$31.2 млн годом ранее. Пересчёт по курсу 458.13 ₸/$: выручка 592.4 млрд ₸, EBITDAR 113.3 млрд ₸, чистый убыток 1.24 млрд ₸.</p>
         </div>
 
-        <!-- TAB 4: ANNUAL GROUP UNIT ECONOMICS SIMULATOR (ВЕРСИЯ GPT С ПЕРЕМЕННЫМИ И ПОСТОЯННЫМИ ЗАТРАТАМИ) -->
+        <!-- TAB 4: ANNUAL GROUP UNIT ECONOMICS SIMULATOR -->
         <div id="content-simulator" class="tab-content space-y-6 hidden">
             <div class="custom-card p-5 rounded-2xl border-l-4 border-l-[#3B6EE6] space-y-2">
                 <h2 class="text-base sm:text-lg font-extrabold text-white uppercase">Годовой Симулятор Юнит-Экономики Air Astana Group (22.0 млрд ASK)</h2>
@@ -975,26 +976,36 @@
             });
 
             if (curr === 'kzt') {
-                document.getElementById('kpi-rev').textContent = (1293.0 * KZT_RATE_NOV28 / 1000).toFixed(1) + ' млрд ₸';
-                document.getElementById('kpi-ebitdar').textContent = (247.3 * KZT_RATE_NOV28 / 1000).toFixed(1) + ' млрд ₸';
-                document.getElementById('kpi-cash').textContent = (511.5 * KZT_RATE_NOV28 / 1000).toFixed(1) + ' млрд ₸';
-                document.getElementById('rate-note-rev').textContent = 'Курс НБК на 28.11.2026: 458.13 ₸/$';
+                document.getElementById('kpi-rev').textContent = '592.4 млрд ₸';
+                document.getElementById('rate-note-rev').textContent = '+17.9% г/г (курс 458.13 ₸/$)';
+                document.getElementById('kpi-ebitdar').textContent = '113.3 млрд ₸ (19.1%)';
+                document.getElementById('rate-note-ebitdar').textContent = '−5.7% г/г | Маржа −4.8 п.п.';
+                document.getElementById('kpi-pat').textContent = '−1.24 млрд ₸';
+                document.getElementById('rate-note-pat').textContent = 'против +14.29 млрд ₸ в 9M 2025';
+                document.getElementById('kpi-cash').textContent = '234.3 млрд ₸ | +0.30¢';
             } else if (curr === 'eur') {
                 document.getElementById('kpi-rev').textContent = '€' + (1293.0 * EUR_RATE_NOV28).toFixed(1) + ' млн';
-                document.getElementById('kpi-ebitdar').textContent = '€' + (247.3 * EUR_RATE_NOV28).toFixed(1) + ' млн';
-                document.getElementById('kpi-cash').textContent = '€' + (511.5 * EUR_RATE_NOV28).toFixed(1) + ' млн';
-                document.getElementById('rate-note-rev').textContent = 'Пересчёт по курсу 0.95 EUR/USD';
+                document.getElementById('rate-note-rev').textContent = '+17.9% г/г (курс 0.95 EUR/USD)';
+                document.getElementById('kpi-ebitdar').textContent = '€' + (247.3 * EUR_RATE_NOV28).toFixed(1) + ' млн (19.1%)';
+                document.getElementById('rate-note-ebitdar').textContent = '−5.7% г/г | Маржа −4.8 п.п.';
+                document.getElementById('kpi-pat').textContent = '−€' + (2.7 * EUR_RATE_NOV28).toFixed(2) + ' млн';
+                document.getElementById('rate-note-pat').textContent = 'против +€' + (31.2 * EUR_RATE_NOV28).toFixed(1) + ' млн в 9M 2025';
+                document.getElementById('kpi-cash').textContent = '€' + (511.5 * EUR_RATE_NOV28).toFixed(1) + ' млн | +0.30¢';
             } else {
                 document.getElementById('kpi-rev').textContent = '$1 293.0 млн';
-                document.getElementById('kpi-ebitdar').textContent = '$247.3 млн';
-                document.getElementById('kpi-cash').textContent = '$511.5 млн';
-                document.getElementById('rate-note-rev').textContent = 'Базовая валюта отчётности: USD';
+                document.getElementById('rate-note-rev').textContent = '+17.9% г/г (9M 25: $1 096.7 млн)';
+                document.getElementById('kpi-ebitdar').textContent = '$247.3 млн (19.1%)';
+                document.getElementById('rate-note-ebitdar').textContent = '−5.7% г/г | Маржа −4.8 п.п. (с 23.9%)';
+                document.getElementById('kpi-pat').textContent = '−$2.7 млн';
+                document.getElementById('rate-note-pat').textContent = 'против +$31.2 млн в 9M 2025';
+                document.getElementById('kpi-cash').textContent = '$511.5 млн | +0.30¢';
             }
+
             if (aira2026LineChart) {
                 const mult = curr === 'kzt' ? (KZT_RATE_NOV28 / 1000) : (curr === 'eur' ? EUR_RATE_NOV28 : 1);
-                aira2026LineChart.data.datasets[0].data = [331.0 * mult, 1293.0 * mult];
-                aira2026LineChart.data.datasets[1].data = [48.2 * mult, 247.3 * mult];
-                aira2026LineChart.data.datasets[2].data = [-21.1 * mult, -2.7 * mult];
+                aira2026LineChart.data.datasets[0].data = [+(1096.7 * mult).toFixed(2), +(331.0 * mult).toFixed(2), +(1293.0 * mult).toFixed(2)];
+                aira2026LineChart.data.datasets[1].data = [+(262.2 * mult).toFixed(2), +(48.2 * mult).toFixed(2), +(247.3 * mult).toFixed(2)];
+                aira2026LineChart.data.datasets[2].data = [+(31.2 * mult).toFixed(2), +(-21.1 * mult).toFixed(2), +(-2.7 * mult).toFixed(2)];
                 aira2026LineChart.update();
             }
         }
@@ -1120,7 +1131,7 @@
             });
         }
 
-        // TAB 3 CHARTS (ИЗ ВАШЕЙ ВЕРСИИ)
+        // TAB 3 CHARTS
         function initMonitoringCharts() {
             // 1. Nested Doughnut (Группа vs Бренды)
             const ctx1 = document.getElementById('nestedShareChart').getContext('2d');
@@ -1231,25 +1242,61 @@
                 }
             });
 
-            // 4. Line Trajectory: Air Astana Q1 vs 9M 2026
+            // 4. Line Trajectory: Air Astana 9M 2025 -> Q1 2026 -> 9M 2026 (YoY Comparison)
             const ctx4 = document.getElementById('aira2026LineChart').getContext('2d');
             aira2026LineChart = new Chart(ctx4, {
                 type: 'line',
                 data: {
-                    labels: ['Q1 2026 (3 мес.)', '9M 2026 (9 мес.)'],
+                    labels: ['9M 2025 (Год назад)', 'Q1 2026 (1 кв.)', '9M 2026 (30.09.26)'],
                     datasets: [
-                        { label: 'Выручка', data: [331.0, 1293.0], borderColor: COLOR_AIRA, backgroundColor: COLOR_AIRA_FILL, fill: true, borderWidth: 2.5, pointRadius: 4 },
-                        { label: 'EBITDAR', data: [48.2, 247.3], borderColor: COLOR_PROFIT_EMERALD, borderWidth: 2.5, fill: false, pointRadius: 4 },
-                        { label: 'PAT', data: [-21.1, -2.7], borderColor: COLOR_LOSS_CORAL, borderDash: [4, 4], borderWidth: 2, fill: false, pointRadius: 4 }
+                        {
+                            label: 'Выручка (+17.9% г/г)',
+                            data: [1096.7, 331.0, 1293.0],
+                            borderColor: COLOR_AIRA,
+                            backgroundColor: COLOR_AIRA_FILL,
+                            fill: true,
+                            tension: 0.25,
+                            borderWidth: 2.5,
+                            pointRadius: 4.5
+                        },
+                        {
+                            label: 'EBITDAR (−5.7% г/г)',
+                            data: [262.2, 48.2, 247.3],
+                            borderColor: COLOR_PROFIT_EMERALD,
+                            tension: 0.25,
+                            borderWidth: 2.5,
+                            fill: false,
+                            pointRadius: 4.5
+                        },
+                        {
+                            label: 'PAT (−$2.7M vs +$31.2M)',
+                            data: [31.2, -21.1, -2.7],
+                            borderColor: COLOR_LOSS_CORAL,
+                            borderDash: [4, 4],
+                            tension: 0.25,
+                            borderWidth: 2,
+                            fill: false,
+                            pointRadius: 4.5
+                        }
                     ]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 9 } } } },
+                    plugins: {
+                        legend: { labels: { color: '#cbd5e1', font: { size: 8.5 } } },
+                        tooltip: {
+                            callbacks: {
+                                label: ctx => {
+                                    const unit = currentCurrency === 'kzt' ? ' млрд ₸' : (currentCurrency === 'eur' ? ' млн €' : ' млн $');
+                                    return `${ctx.dataset.label}: ${ctx.parsed.y}${unit}`;
+                                }
+                            }
+                        }
+                    },
                     scales: {
-                        x: { ticks: { color: '#cbd5e1', font: { size: 9.5 } }, grid: { color: '#1e293b' } },
-                        y: { ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } }
+                        x: { ticks: { color: '#cbd5e1', font: { size: 8.5 } }, grid: { color: '#1e293b' } },
+                        y: { ticks: { color: '#94a3b8', font: { size: 9 } }, grid: { color: '#1e293b' } }
                     }
                 }
             });
@@ -1335,7 +1382,7 @@
             });
         }
 
-        // TAB 4 CHARTS & SIMULATION (ИЗ ВЕРСИИ GPT)
+        // TAB 4 CHARTS & SIMULATION
         function initSimCharts() {
             const ctx1 = document.getElementById('simTrTcChart').getContext('2d');
             simTrTcChart = new Chart(ctx1, {
