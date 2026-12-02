@@ -465,27 +465,33 @@
                 let q_s_local = (newP - 10) / 0.5; 
                 let q_d_total = (60 - newP) / 0.5;
 
-                // 1. Отрисовка Quota Rent (Желтая зона)
+                // 1. Отрисовка Quota Rent (Желтая зона: от местного предложения q_s_local до общего спроса q_d_total)
                 g.ctx.fillStyle = "rgba(245, 158, 11, 0.4)";
-                g.ctx.fillRect(g.x(q_s_local - quota), g.y(newP), g.x(q_s_local) - g.x(q_s_local - quota), g.y(pw) - g.y(newP));
-                g.ctx.strokeStyle = "#f59e0b"; g.ctx.strokeRect(g.x(q_s_local - quota), g.y(newP), g.x(q_s_local) - g.x(q_s_local - quota), g.y(pw) - g.y(newP));
+                g.ctx.fillRect(g.x(q_s_local), g.y(newP), g.x(q_d_total) - g.x(q_s_local), g.y(pw) - g.y(newP));
+                g.ctx.strokeStyle = "#f59e0b"; 
+                g.ctx.strokeRect(g.x(q_s_local), g.y(newP), g.x(q_d_total) - g.x(q_s_local), g.y(pw) - g.y(newP));
 
-                // 2. DWL Слева (Производство)
+                // 2. DWL Слева (Неэффективное расширение местного производства: от q_sd_base до q_s_local)
                 g.ctx.fillStyle = "rgba(244, 63, 94, 0.4)";
                 g.ctx.beginPath();
                 g.ctx.moveTo(g.x(q_sd_base), g.y(pw));
-                g.ctx.lineTo(g.x(q_s_local - quota), g.y(pw));
-                g.ctx.lineTo(g.x(q_s_local - quota), g.y(newP));
-                g.ctx.fill(); g.ctx.strokeStyle = "#e11d48"; g.ctx.stroke();
+                g.ctx.lineTo(g.x(q_s_local), g.y(pw));
+                g.ctx.lineTo(g.x(q_s_local), g.y(newP));
+                g.ctx.closePath();
+                g.ctx.fill(); 
+                g.ctx.strokeStyle = "#e11d48"; 
+                g.ctx.stroke();
 
-                // 3. DWL Справа (Потребление)
+                // 3. DWL Справа (Потерянное потребление: от q_d_total до q_d_base)
                 g.ctx.beginPath();
                 g.ctx.moveTo(g.x(q_d_base), g.y(pw));
                 g.ctx.lineTo(g.x(q_d_total), g.y(pw));
                 g.ctx.lineTo(g.x(q_d_total), g.y(newP));
-                g.ctx.fill(); g.ctx.stroke();
+                g.ctx.closePath();
+                g.ctx.fill(); 
+                g.ctx.stroke();
 
-                let dwlVal = 0.5 * ((q_s_local - quota - q_sd_base) + (q_d_base - q_d_total)) * (newP - pw);
+                let dwlVal = 0.5 * ((q_s_local - q_sd_base) + (q_d_base - q_d_total)) * (newP - pw);
                 let rentVal = quota * (newP - pw);
 
                 textDyn.innerHTML = `<p>Ограничение квоты подбросило цену до <span class="text-rose-400 font-bold">$${newP.toFixed(1)}</span>. Импортеры, получившие лицензии, забирают <b>квотную ренту</b> в <span class="text-amber-400 font-bold">$${rentVal.toFixed(1)}</span>. Чистые потери общества (DWL) составляют <span class="text-rose-400 font-bold">$${dwlVal.toFixed(1)}</span>.</p>`;
@@ -581,13 +587,12 @@
                 textDyn.innerHTML = `<p>Тариф <span class="text-amber-400 font-bold">$${t.toFixed(1)}</span> приносит в бюджет <span class="text-amber-400 font-bold">$${revenue.toFixed(1)}</span>. Безвозвратные потери экономики (DWL) равны <span class="text-rose-400 font-bold">$${total_dwl.toFixed(1)}</span> (два красных треугольника).</p>`;
 
             } else if (isProhibitive) {
-                // ИСПРАВЛЕНО: ОТРИСОВКА МАКСИМАЛЬНОГО ТРЕУГОЛЬНИКА DWL ПРИ ЗАПРЕТИТЕЛЬНОМ ТАРИФЕ
+                // Отрисовка максимального треугольника DWL при запретительном тарифе
                 let autarkyP = 6.5; // Пересечение D и S_d
                 
                 g.drawLine(0, autarkyP, 100, autarkyP, "#f43f5e", 2, [3,3]);
                 g.drawText("P_автаркии = $6.5", 70, autarkyP + 0.5, "#f43f5e");
 
-                // Отрисовка гигантского треугольника DWL от Pw до P_autarky
                 g.ctx.fillStyle = "rgba(244, 63, 94, 0.45)";
                 g.ctx.beginPath();
                 g.ctx.moveTo(g.x(q_s1), g.y(pw));
@@ -599,7 +604,7 @@
 
                 let max_dwl = 0.5 * (q_d1 - q_s1) * (autarkyP - pw); // 0.5 * 50 * 2.5 = 62.5
 
-                textDyn.innerHTML = `<p><strong class="text-rose-400">ЗАПРЕТИТЕЛЬНЫЙ ТАРИФ:</strong> Импорт вытеснен полностью ($0 тонн). Страна изолирована в автаркии. Бюджет ничего не получает ($0), а **чистые потери общества (DWL) достигают АБСОЛЮТНОГО МАКСИМУМА — <span class="text-rose-400 font-bold">$${max_dwl.toFixed(1)}</span>** (большой красный треугольник)!</p>`;
+                textDyn.innerHTML = `<p><strong class="text-rose-400">ЗАПРЕТИТЕЛЬНЫЙ ТАРИФ:</strong> Импорт вытеснен полностью ($0 тонн). Страна изолирована в автаркии. Бюджет ничего не получает ($0), а <strong>чистые потери общества (DWL) достигают АБСОЛЮТНОГО МАКСИМУМА — <span class="text-rose-400 font-bold">$${max_dwl.toFixed(1)}</span></strong> (большой красный треугольник)!</p>`;
             } else {
                 textDyn.innerHTML = `<p>Свободная торговля (Free Trade). Импорт равен ${imports.toFixed(0)} тонн. Потери отсутствуют ($0).</p>`;
             }
