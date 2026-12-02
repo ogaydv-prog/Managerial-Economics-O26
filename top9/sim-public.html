@@ -207,7 +207,7 @@
                     </div>
 
                     <div class="lg:col-span-7 flex flex-col items-center">
-                        <span class="text-xs font-mono-custom text-slate-400 uppercase tracking-widest mb-3 block w-full text-left font-bold">График 14-10: Эффекты ограничения квоты</span>
+                        <span class="text-xs font-mono-custom text-slate-400 uppercase tracking-widest mb-3 block w-full text-left font-bold">График: Эффекты ограничения квоты</span>
                         <canvas id="canvas-quota" width="720" height="480"></canvas>
                         <div class="flex flex-wrap gap-4 mt-4 text-xs font-mono-custom text-slate-400 uppercase w-full justify-center">
                             <span class="flex items-center gap-1.5"><span class="w-3.5 h-1 bg-indigo-400 rounded"></span> Местное (Sd)</span>
@@ -263,7 +263,7 @@
                     </div>
 
                     <div class="lg:col-span-7 flex flex-col items-center">
-                        <span class="text-xs font-mono-custom text-slate-400 uppercase tracking-widest mb-3 block w-full text-left font-bold">График 14-9: Распределение излишков (Рынок Шоколада)</span>
+                        <span class="text-xs font-mono-custom text-slate-400 uppercase tracking-widest mb-3 block w-full text-left font-bold">График: Распределение излишков (Рынок Шоколада)</span>
                         <canvas id="canvas-tariff" width="720" height="480"></canvas>
                         
                         <div class="flex flex-wrap gap-4 mt-4 text-xs font-mono-custom text-slate-400 uppercase w-full justify-center">
@@ -415,7 +415,7 @@
                 explanation += `<p><strong class="text-white">Что происходит на рынке:</strong> На рыночных началах объем составил бы всего <span class="text-rose-400 font-bold">${privateQ.toFixed(1)} ед.</span> `;
                 
                 if (mcValue >= 30) {
-                    explanation += `Издержки превышают индивидуальную готовность платить каждого человека ($30). Частный бизнес дал бы <b>0 единиц</b>. Но из-за свойства несоперничества полезности суммируются ($\Sigma D$), делая проект экономически необходимым!</p>`;
+                    explanation += `Издержки превышают индивидуальную готовность платить каждого человека ($30). Частный бизнес дал бы <b>0 единиц</b>. Но из-за свойства несоперничества полезности суммируются, делая проект экономически необходимым!</p>`;
                 } else {
                     explanation += `Разница между социальным оптимумом (${optQ.toFixed(1)}) и частным выбором (${privateQ.toFixed(1)}) — это и есть провал рынка, вызванный «проблемой безбилетника» (Free-rider problem).</p>`;
                 }
