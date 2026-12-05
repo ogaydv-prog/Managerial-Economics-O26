@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Симулятор: Стратегии и барьеры </title>
+    <title>Симулятор: Стратегии и барьеры входа</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
@@ -84,6 +84,18 @@
         input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.15); }
         input[type=range]::-webkit-slider-thumb:active { background: #bae6fd; }
 
+        #slider-mc::-webkit-slider-thumb {
+            background: #fb7185;
+            box-shadow: 0 0 15px rgba(251, 113, 133, 0.8), inset 0 0 5px rgba(255,255,255,0.5);
+        }
+        #slider-mc::-webkit-slider-thumb:active { background: #fecdd3; }
+
+        #slider-net::-webkit-slider-thumb {
+            background: #818cf8;
+            box-shadow: 0 0 15px rgba(129, 140, 248, 0.8), inset 0 0 5px rgba(255,255,255,0.5);
+        }
+        #slider-net::-webkit-slider-thumb:active { background: #c7d2fe; }
+
         canvas {
             width: 100%;
             height: 100%;
@@ -146,7 +158,7 @@
             <div class="z-10">
                 <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-2 flex items-center gap-3">
                     <i data-lucide="crosshair" class="w-8 h-8 text-sky-400"></i>
-                    Стратегии  и  барьеры  входа 
+                    Стратегии и барьеры входа
                 </h1>
                 <p class="text-slate-400 max-w-3xl text-sm md:text-base leading-relaxed">
                     <b>Практический симулятор:</b> Управляйте параметрами рынка с помощью интуитивных слайдеров. Изучите механику остаточного спроса, манипуляцию издержками конкурентов, преимущества первого хода в играх и экспоненциальную силу сетевых эффектов.
@@ -157,7 +169,7 @@
         <!-- Tabs -->
         <div class="flex gap-6 border-b border-slate-700/50 pb-2 px-2 overflow-x-auto">
             <button class="tab-btn active text-slate-400 font-semibold py-2 whitespace-nowrap flex items-center gap-2" data-target="tab-limit">
-                <i data-lucide="shield-alert" class="w-4 h-4"></i> Лимитированное ценообразование цены 
+                <i data-lucide="shield-alert" class="w-4 h-4"></i> Лимитное ценообразование
             </button>
             <button class="tab-btn text-slate-400 font-semibold py-2 whitespace-nowrap flex items-center gap-2" data-target="tab-costs">
                 <i data-lucide="trending-up" class="w-4 h-4"></i> Издержки конкурентов
@@ -189,7 +201,7 @@
                         <i data-lucide="sliders" class="w-5 h-5 text-sky-400"></i> Управление
                     </h3>
                     <div class="info-box text-sm text-slate-300 mb-6 rounded-r">
-                        <b>Задача:</b> Сместите кривую остаточного спроса влево так, чтобы конкурент не смог найти прибыльный объем выпуска.
+                        <b>Задача:</b> Увеличивайте выпуск монополиста <b>Q_L</b>, чтобы сместить кривую остаточного спроса влево-вниз ниже кривой средних издержек <b>AC</b> и заблокировать вход конкурента.
                     </div>
                 </div>
 
@@ -199,8 +211,11 @@
                             <span class="text-slate-300">Выпуск Монополиста (<span class="text-sky-400">Q_L</span>)</span>
                             <span id="val-qi" class="text-sky-400 font-bold bg-sky-900/40 px-2 rounded">30</span>
                         </div>
-                        <input type="range" id="slider-qi" min="0" max="60" value="30" step="1">
-                        <div class="text-xs text-slate-500 mt-2 text-center">Двигайте слайдер, чтобы изменить объем</div>
+                        <input type="range" id="slider-qi" min="10" max="80" value="30" step="1">
+                        <div class="flex justify-between text-xs text-slate-500 mt-2 font-mono-custom">
+                            <span>Монополия: Q_L = 40</span>
+                            <span>Лимитный порог: Q_L ≈ 62</span>
+                        </div>
                     </div>
 
                     <div class="grid grid-cols-2 gap-4">
@@ -210,7 +225,7 @@
                         </div>
                         <div class="bg-slate-900/80 p-3 rounded-lg border border-slate-700">
                             <div class="text-xs text-slate-400 mb-1">Мин. издержки AC</div>
-                            <div class="font-mono-custom text-xl text-amber-400">~ 27</div>
+                            <div id="val-min-ac" class="font-mono-custom text-xl text-amber-400">28.9</div>
                         </div>
                     </div>
                 </div>
@@ -246,7 +261,7 @@
                         <i data-lucide="arrow-up-right" class="w-5 h-5 text-rose-400"></i> Стратегия издержек
                     </h3>
                     <div class="info-box border-rose-400 bg-rose-400/10 text-sm text-slate-300 mb-6 rounded-r">
-                        Вместо демпинга используйте эксклюзивные контракты или лоббирование, чтобы искусственно поднять предельные издержки (MC) конкурента.
+                        Вместо демпинга используйте эксклюзивные контракты или регуляторные барьеры, чтобы поднять предельные издержки (MC) конкурента и расширить своё ценовое преимущество.
                     </div>
                 </div>
 
@@ -256,8 +271,8 @@
                             <span class="text-slate-300">Надбавка к MC конкурента</span>
                             <span id="val-mc" class="text-rose-400 font-bold bg-rose-900/40 px-2 rounded">+0</span>
                         </div>
-                        <input type="range" id="slider-mc" min="0" max="40" value="0" step="1">
-                        <style>#slider-mc::-webkit-slider-thumb { background: #fb7185; box-shadow: 0 0 15px rgba(251, 113, 133, 0.8); }</style>
+                        <input type="range" id="slider-mc" min="0" max="25" value="0" step="1">
+                        <div class="text-xs text-slate-500 mt-2 text-center">Оптимум надбавки для лидера: +15</div>
                     </div>
                 </div>
 
@@ -266,29 +281,29 @@
                     <div class="space-y-3 font-mono-custom text-sm">
                         <div class="flex justify-between border-b border-slate-700/50 pb-1">
                             <span class="text-slate-400">Рыночная цена</span>
-                            <span id="stat-price" class="text-white">P = 60.0</span>
+                            <span id="stat-price" class="text-white">P = 55.0</span>
                         </div>
                         <div class="flex justify-between border-b border-slate-700/50 pb-1">
                             <span class="text-slate-400">Маржа на единицу</span>
-                            <span id="stat-margin" class="text-emerald-400">30.0</span>
+                            <span id="stat-margin" class="text-emerald-400">25.0 у.е.</span>
                         </div>
                         <div class="flex justify-between pt-1">
                             <span class="text-slate-300 font-bold">СВЕРХПРИБЫЛЬ</span>
-                            <span id="stat-profit" class="text-emerald-400 font-bold text-lg glow-text-green">+$0</span>
+                            <span id="stat-profit" class="text-emerald-400 font-bold text-lg glow-text-green">+0 у.е.</span>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- TAB 3: Game Theory (NEW) -->
+        <!-- TAB 3: Game Theory -->
         <div id="tab-game" class="tab-content hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div class="glass-panel p-6">
                 <h3 class="text-2xl font-bold mb-4 flex items-center gap-2 text-white">
                     <i data-lucide="swords" class="w-6 h-6 text-purple-400"></i> Карточки Олигополии
                 </h3>
                 <p class="text-slate-400 text-sm mb-6">
-                    <b>Изменение тайминга решений:</b> Матрица выигрышей (Payoff Matrix). Фирма А и Фирма Б выбирают стратегию объема выпуска (Низкий/Высокий). Наблюдайте, как преимущество первого хода (First-Mover Advantage) меняет равновесие Нэша.
+                    <b>Изменение тайминга решений:</b> Матрица выигрышей (Payoff Matrix). Фирма А и Фирма Б выбирают стратегию объема выпуска (Низкий/Высокий). Наблюдайте, как право первого хода (First-Mover Advantage) меняет равновесие.
                 </p>
 
                 <!-- Контролы тайминга -->
@@ -297,7 +312,7 @@
                     <div class="flex flex-col gap-2">
                         <label class="flex items-center gap-3 cursor-pointer group">
                             <input type="radio" name="timing" value="simultaneous" class="form-radio text-sky-500 w-4 h-4 bg-slate-900 border-slate-600 focus:ring-sky-500 focus:ring-offset-slate-800" checked>
-                            <span class="text-slate-300 group-hover:text-white transition">Одновременная игра (Cournot)</span>
+                            <span class="text-slate-300 group-hover:text-white transition">Одновременная игра (без обязательств)</span>
                         </label>
                         <label class="flex items-center gap-3 cursor-pointer group">
                             <input type="radio" name="timing" value="firmA" class="form-radio text-sky-500 w-4 h-4 bg-slate-900 border-slate-600 focus:ring-sky-500 focus:ring-offset-slate-800">
@@ -311,7 +326,7 @@
                 </div>
                 
                 <div class="info-box border-purple-400 bg-purple-400/10 text-sm text-slate-300 rounded">
-                    <b class="text-purple-400">Объяснение:</b> <span id="game-explanation">При одновременной игре ни одна фирма не рискует выбрать высокий объем из страха перепроизводства. Равновесие устанавливается в точке (Низкий, Низкий).</span>
+                    <b class="text-purple-400">Объяснение:</b> <span id="game-explanation"></span>
                 </div>
             </div>
 
@@ -379,7 +394,6 @@
                             <span id="val-net" class="text-indigo-400 font-bold bg-indigo-900/40 px-2 rounded">5</span>
                         </div>
                         <input type="range" id="slider-net" min="1" max="50" value="5" step="1">
-                        <style>#slider-net::-webkit-slider-thumb { background: #818cf8; box-shadow: 0 0 15px rgba(129, 140, 248, 0.8); border: 2px solid #0f172a; }</style>
                         <div class="text-xs text-slate-500 mt-2 text-center">Увеличивайте сеть слайдером</div>
                     </div>
                 </div>
@@ -417,7 +431,7 @@
                 tab.classList.add('active');
                 document.getElementById(tab.dataset.target).classList.remove('hidden');
                 
-                // Перерисовка канваса
+                // Перерисовка активного канваса
                 window.dispatchEvent(new Event('resize'));
             });
         });
@@ -435,10 +449,11 @@
             }
             resize() {
                 const rect = this.canvas.parentElement.getBoundingClientRect();
+                if (rect.width === 0 || rect.height === 0) return;
                 const dpr = window.devicePixelRatio || 1;
                 this.canvas.width = rect.width * dpr;
                 this.canvas.height = rect.height * dpr;
-                this.ctx.scale(dpr, dpr);
+                this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
                 this.w = rect.width;
                 this.h = rect.height;
                 if (typeof this.draw === 'function') {
@@ -476,7 +491,7 @@
                         this.ctx.stroke();
                     }
                 }
-                this.ctx.fillText(xLabel, this.w - this.padR, this.h - this.padB + 20);
+                this.ctx.fillText(xLabel, this.w - this.padR, this.h - this.padB + 22);
 
                 // Сетка Y
                 this.ctx.textAlign = "right";
@@ -504,22 +519,26 @@
         const sliderQi = document.getElementById('slider-qi');
         const valQi = document.getElementById('val-qi');
         const valPrice = document.getElementById('val-price');
+        const valMinAc = document.getElementById('val-min-ac');
         const statLimitBg = document.getElementById('status-limit-bg');
         const statLimitTitle = document.getElementById('status-limit-title');
         const statLimitDesc = document.getElementById('status-limit-desc');
 
-        // Функция U-образных издержек конкурента
+        // Функция U-образных издержек конкурента: минимум = 28.86 при qe ≈ 11.55
         function entrantAC(qe) {
             if(qe < 1) return 150;
             return 80 / qe + 15 + 0.6 * qe; 
         }
+
+        const minACVal = entrantAC(Math.sqrt(80 / 0.6));
+        valMinAc.innerText = minACVal.toFixed(1);
 
         gLimit.draw = function() {
             this.clear();
             this.drawAxes('Q (Объем)', 'P / AC', 10, 20);
             const qi = parseInt(sliderQi.value);
             valQi.innerText = qi;
-            let interceptY = 100 - qi;
+            const interceptY = 100 - qi;
             valPrice.innerText = `P = ${interceptY}`;
 
             // 1. Рыночный спрос: P = 100 - Q
@@ -532,16 +551,23 @@
             this.ctx.stroke();
             this.ctx.setLineDash([]);
 
-            // 2. AC конкурента
+            // 2. AC конкурента (ограничиваем сверху yMax = 100)
             this.ctx.beginPath();
             this.ctx.strokeStyle = "#fbbf24";
             this.ctx.lineWidth = 3;
             this.ctx.shadowBlur = 10;
             this.ctx.shadowColor = "rgba(251, 191, 36, 0.4)";
-            for(let q=2; q<=80; q++) {
+            let started = false;
+            for(let q=1; q<=85; q+=0.5) {
                 let ac = entrantAC(q);
-                if(q===2) this.ctx.moveTo(this.x(q), this.y(ac));
-                else this.ctx.lineTo(this.x(q), this.y(ac));
+                if (ac <= this.yMax) {
+                    if(!started) {
+                        this.ctx.moveTo(this.x(q), this.y(ac));
+                        started = true;
+                    } else {
+                        this.ctx.lineTo(this.x(q), this.y(ac));
+                    }
+                }
             }
             this.ctx.stroke();
             this.ctx.shadowBlur = 0;
@@ -557,13 +583,13 @@
             this.ctx.stroke();
             this.ctx.shadowBlur = 0;
 
-            // Логика прибыли конкурента
+            // Логика прибыли конкурента с шагом 0.25 для плавной заливки и точного порога
             let entryProfitable = false;
             let interPoints = [];
-            for(let qe=2; qe<=interceptY; qe++) {
+            for(let qe=1; qe<=interceptY; qe+=0.25) {
                 let p_res = interceptY - qe;
                 let ac = entrantAC(qe);
-                if(p_res >= ac) {
+                if(p_res > ac + 0.05) {
                     entryProfitable = true;
                     interPoints.push({q: qe, p: p_res, ac: ac});
                 }
@@ -573,7 +599,7 @@
                 statLimitBg.className = "absolute inset-0 opacity-20 bg-red-500";
                 statLimitTitle.innerText = "ВХОД ВЫГОДЕН";
                 statLimitTitle.className = "font-bold text-lg mb-1 glow-text-red";
-                statLimitDesc.innerText = "Остаточный спрос проходит выше кривой средних издержек. Конкурент войдет на рынок.";
+                statLimitDesc.innerText = `Остаточный спрос выше средних издержек AC (красная зона). Конкурент может войти и получать прибыль. Увеличьте Q_L (≥ 62).`;
                 
                 // Заливка зоны прибыли красным
                 this.ctx.beginPath();
@@ -582,15 +608,16 @@
                 this.ctx.moveTo(this.x(startPoint.q), this.y(startPoint.p));
                 for(let p of interPoints) this.ctx.lineTo(this.x(p.q), this.y(p.p));
                 for(let i=interPoints.length-1; i>=0; i--) this.ctx.lineTo(this.x(interPoints[i].q), this.y(interPoints[i].ac));
+                this.ctx.closePath();
                 this.ctx.fill();
             } else {
                 statLimitBg.className = "absolute inset-0 opacity-20 bg-green-500";
                 statLimitTitle.innerText = "ВХОД ЗАБЛОКИРОВАН";
                 statLimitTitle.className = "font-bold text-lg mb-1 glow-text-green";
-                statLimitDesc.innerText = "Остаточный спрос ниже издержек конкурента при любом объеме. Лимитное ценообразование успешно.";
+                statLimitDesc.innerText = "Остаточный спрос ниже издержек конкурента при любом объеме. Вход нерентабелен — лимитное ценообразование сработало.";
             }
 
-            // Линия цены (проекция)
+            // Линия цены (проекция Q_L и P_L)
             this.ctx.beginPath();
             this.ctx.strokeStyle = "rgba(255,255,255,0.3)";
             this.ctx.setLineDash([3,3]);
@@ -599,6 +626,11 @@
             this.ctx.lineTo(this.x(qi), this.y(0));
             this.ctx.stroke();
             this.ctx.setLineDash([]);
+
+            this.ctx.beginPath();
+            this.ctx.arc(this.x(qi), this.y(interceptY), 5, 0, Math.PI*2);
+            this.ctx.fillStyle = "#38bdf8";
+            this.ctx.fill();
         };
         sliderQi.addEventListener('input', () => gLimit.draw());
 
@@ -623,7 +655,7 @@
             const mcRivalBase = 40;
             const mcRival = mcRivalBase + mcShift;
             
-            // P = MC_Rival + 15 (упрощенная модель ценообразования замыкающей фирмы)
+            // Зонтичное ценообразование под ценой конкурента (P = MC_Rival + 15)
             const marketPrice = mcRival + 15; 
             const qMarket = 100 - marketPrice;
             
@@ -632,9 +664,9 @@
             const currentProfit = margin * qMarket;
             const extraProfit = currentProfit - baseProfit;
 
-            statPrice.innerText = "P = " + marketPrice;
-            statMargin.innerText = margin;
-            statProfit.innerText = (extraProfit > 0 ? "+" : "") + "$" + extraProfit;
+            statPrice.innerText = "P = " + marketPrice.toFixed(1);
+            statMargin.innerText = margin.toFixed(1) + " у.е.";
+            statProfit.innerText = (extraProfit > 0 ? "+" : "") + extraProfit + " у.е.";
 
             // Demand
             this.ctx.beginPath();
@@ -697,36 +729,24 @@
         const gameExplanation = document.getElementById('game-explanation');
 
         function updateGameMatrix() {
-            // Reset
             [cellLowLow, cellLowHigh, cellHighLow, cellHighHigh].forEach(c => c.classList.remove('nash-eq'));
             
             const selected = document.querySelector('input[name="timing"]:checked').value;
             
             if (selected === 'simultaneous') {
-                // Cournot (Low, Low) is safest or (High, High) trap. Usually (Low, Low) is selected if they don't trust, but in a standard prisoner's dilemma, it might be High-High. 
-                // Based on payoffs: Low-Low is (30,30). High-Low is (40,15). High-High is (10,10).
-                // High is dominant strategy? A: 40 > 30, 10 < 15. No dominant.
-                // Nash Eq here is actually (Low, Low) if they coordinate, or let's say it's (Low, Low) for safety.
-                cellLowLow.classList.add('nash-eq');
-                gameExplanation.innerHTML = `В <b>одновременной игре</b> фирмы не знают хода конкурента. Страх получить (10, 10) заставляет обе фирмы осторожничать. Равновесие устанавливается в точке <b class="text-white">(Низкий, Низкий)</b> с прибылью (30, 30).`;
+                // В одновременной игре без обязательств «Высокий» — строго доминирующая стратегия для обеих фирм (40 > 30 и 15 > 10), что ведёт в ловушку (Высокий, Высокий) с выигрышем (10, 10)
+                cellHighHigh.classList.add('nash-eq');
+                gameExplanation.innerHTML = `В <b>одновременной игре</b> у каждой фирмы «Высокий» объём является доминирующей стратегией (40 &gt; 30 и 15 &gt; 10). Без возможности зафиксировать ход обе попадают в ловушку перепроизводства <b class="text-white">(Высокий, Высокий)</b> с выигрышем (10, 10).`;
             } else if (selected === 'firmA') {
-                // Firm A moves first. A looks forward. 
-                // If A chooses Low -> B will choose High (40 > 30). A gets 15.
-                // If A chooses High -> B will choose Low (15 > 10). A gets 40.
-                // So A chooses High.
                 cellHighLow.classList.add('nash-eq');
-                gameExplanation.innerHTML = `Фирма А делает ход первой <b>(First-Mover)</b>. Она выбирает Высокий объем. Фирма Б видит это и вынуждена выбрать Низкий объем (чтобы получить 15, а не 10). Фирма А забирает <b class="text-sky-400">40</b>. Преимущество лидера!`;
+                gameExplanation.innerHTML = `Фирма А делает ход первой <b>(First-Mover)</b> и фиксирует Высокий объём. Фирма Б видит этот шаг и вынуждена выбрать Низкий объём (15 лучше, чем 10). Равновесие смещается в <b class="text-sky-400">(Высокий, Низкий)</b> с выигрышем (40, 15).`;
             } else if (selected === 'firmB') {
-                // Firm B moves first. B looks forward.
-                // If B chooses Low -> A chooses High (40). B gets 15.
-                // If B chooses High -> A chooses Low (15). B gets 40.
-                // So B chooses High.
                 cellLowHigh.classList.add('nash-eq');
-                gameExplanation.innerHTML = `Фирма Б делает ход первой. Она выбирает Высокий объем, заставляя Фирму А подстроиться и выбрать Низкий. Фирма Б забирает <b class="text-rose-400">40</b>.`;
+                gameExplanation.innerHTML = `Фирма Б делает ход первой <b>(First-Mover)</b> и фиксирует Высокий объём. Фирма А вынуждена подстроиться и выбрать Низкий объём (15 лучше, чем 10). Равновесие смещается в <b class="text-rose-400">(Низкий, Высокий)</b> с выигрышем (15, 40).`;
             }
         }
         timingRadios.forEach(r => r.addEventListener('change', updateGameMatrix));
-        updateGameMatrix(); // Init
+        updateGameMatrix();
 
         // ==========================================
         // Вкладка 4: Сетевые эффекты
@@ -805,7 +825,6 @@
         };
         sliderNet.addEventListener('input', () => gNet.draw());
 
-
         // Поддержка изменения размеров
         window.addEventListener('resize', () => {
             if(!document.getElementById('tab-limit').classList.contains('hidden')) gLimit.resize();
@@ -819,7 +838,6 @@
             gCosts.resize();
             gNet.resize();
         }, 100);
-
     </script>
 </body>
 </html>
